@@ -1,0 +1,158 @@
+/**
+ * @file XGBOOST_WRAPPER_QUICK_REF.txt
+ * @brief Quick reference for XGBoostWrapper
+ */
+
+=============================================================================
+XGBoostWrapper - Quick Reference Guide
+=============================================================================
+
+WHAT IT DOES:
+- Wraps XGBoost C API for easy binary classification
+- Seamless Eigen matrix integration
+- Handles all error checking and memory management
+- Provides feature importance and model serialization
+
+QUICK START:
+```cpp
+#include "ml_models/XGBoostWrapper.h"
+using namespace ConsumerAI::ML;
+
+// 1. Create and configure
+XGBoostWrapper wrapper;
+XGBParams params;
+params.num_rounds = 200;
+params.max_depth = 6;
+params.eta = 0.1;
+
+// 2. Train
+wrapper.train(X_train, y_train, params);
+
+// 3. Predict
+auto predictions = wrapper.predict(X_test);
+
+// 4. Analyze
+auto importance = wrapper.featureImportance();
+
+// 5. Save/Load
+wrapper.saveModel("model.xgb");
+wrapper.loadModel("model.xgb");
+```
+
+KEY METHODS:
+- bool train(X, y, params)           : Train binary classifier
+- vector<float> predict(X)           : Get predictions [0,1]
+- map<string,float> featureImportance(): Get feature scores
+- bool saveModel(path)               : Persist model
+- bool loadModel(path)               : Load saved model
+- void setFeatureNames(names)        : Set interpretable names
+- bool isModelLoaded()               : Check if ready
+
+XGBPARAMS DEFAULT VALUES:
+- num_rounds: 200          (iterations)
+- max_depth: 6             (tree depth)
+- eta: 0.1                 (learning rate)
+- subsample: 0.8           (data sampling)
+- colsample_bytree: 0.8    (feature sampling)
+- lambda: 1.0              (L2 regularization)
+- alpha: 0.0               (L1 regularization)
+- eval_metric: "auc"       (binary classification)
+- seed: 42                 (reproducibility)
+
+ERROR HANDLING:
+```cpp
+try {
+    wrapper.train(X, y, params);
+    auto pred = wrapper.predict(X_test);
+} catch (const std::runtime_error& e) {
+    std::cerr << "XGBoost error: " << e.what() << "\n";
+} catch (const std::invalid_argument& e) {
+    std::cerr << "Invalid input: " << e.what() << "\n";
+}
+```
+
+TYPICAL WORKFLOW:
+1. Prepare data: Eigen::MatrixXd X_train, Eigen::VectorXd y_train
+2. Configure parameters: XGBParams params
+3. Create wrapper: XGBoostWrapper wrapper
+4. Set feature names: wrapper.setFeatureNames({...})
+5. Train model: wrapper.train(X_train, y_train, params)
+6. Make predictions: auto pred = wrapper.predict(X_test)
+7. Analyze features: auto imp = wrapper.featureImportance()
+8. Save model: wrapper.saveModel("model.xgb")
+
+DATA INPUT REQUIREMENTS:
+- X_train: Eigen::MatrixXd, rows=samples, cols=features
+- y_train: Eigen::VectorXd, size=num_samples, values={0,1}
+- X_test: Eigen::MatrixXd, cols must equal X_train.cols()
+
+OUTPUT:
+- Predictions: vector<float>, values in [0, 1] (probabilities)
+- Importance: map<string, float>, feature → gain score
+- Model file: XGBoost binary format (.xgb extension)
+
+PARAMETER TUNING:
+For Speed: lower num_rounds, lower max_depth, higher eta
+For Accuracy: higher num_rounds, higher max_depth, lower eta
+For Generalization: lower subsample/colsample, higher lambda/alpha
+
+COMPILATION:
+CMakeLists.txt needs:
+  find_package(xgboost REQUIRED)
+  target_link_libraries(...    xgboost)
+
+FEATURES:
+✓ Eigen matrix integration
+✓ All XGBoost API calls error-checked
+✓ Model save/load support
+✓ Feature importance extraction
+✓ Configurable parameters
+✓ Move semantics support
+✓ Memory management (RAII)
+✓ Descriptive error messages
+
+COMMON ERRORS & FIXES:
+
+Error: "Feature dimension mismatch"
+Fix: Ensure X_test.cols() == X_train.cols()
+
+Error: "Model not trained or loaded"
+Fix: Call train() or loadModel() before predict()
+
+Error: "XGBoost error: ..."
+Fix: Check input data validity (no NaN, Inf, matching dims)
+
+Error: "Filepath cannot be empty"
+Fix: Provide valid path string to save/load
+
+EXAMPLES:
+See example_xgboost_wrapper.cpp for:
+1. Basic training and prediction
+2. Feature importance analysis
+3. Model persistence (save/load)
+4. Custom parameter tuning
+5. Error handling patterns
+6. Real-world purchase prediction scenario
+
+INTEGRATION:
+- Use output of SalesFeatureExtractor as X_train
+- Use output of TextFeatureExtractor (convert sparse→dense) as X_train
+- Output predictions in [0,1] suitable for ranking/threshold decisions
+
+MEMORY USAGE (Example: 1000 samples × 100 features):
+- Input matrices: ~800 KB (double) → 400 KB (float)
+- Trained model (200 rounds): 20-50 MB
+- Total for storing/loading: ~50-100 MB
+
+PERFORMANCE:
+- Training: tens to hundreds of seconds (1000+ samples)
+- Prediction: milliseconds (1000+ samples)
+- Model size: typically 1-100 MB depending on complexity
+
+LINKS:
+- Header: include/ml_models/XGBoostWrapper.h
+- Implementation: src/ml_models/XGBoostWrapper.cpp
+- Examples: example_xgboost_wrapper.cpp
+- Documentation: XGBOOST_WRAPPER_GUIDE.md
+
+=============================================================================

@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Forge AI - Consumer Segments</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "on-secondary-container": "#003f38",
+                        "tertiary-fixed": "#c0e8ff",
+                        "on-primary-fixed-variant": "#802a00",
+                        "tertiary": "#71d2ff",
+                        "surface-container-high": "#352721",
+                        "on-primary-container": "#5c1c00",
+                        "on-secondary": "#003731",
+                        "on-surface-variant": "#e2bfb3",
+                        "error-container": "#93000a",
+                        "primary": "#ffb59a",
+                        "surface-variant": "#41312c",
+                        "primary-fixed": "#ffdbce",
+                        "tertiary-fixed-dim": "#71d2ff",
+                        "surface-container-lowest": "#170b07",
+                        "on-primary": "#5b1b00",
+                        "primary-fixed-dim": "#ffb59a",
+                        "surface-tint": "#ffb59a",
+                        "on-error": "#690005",
+                        "surface-dim": "#1d100c",
+                        "primary-container": "#ff6b2b",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#a83900",
+                        "on-secondary-fixed-variant": "#005048",
+                        "secondary-container": "#04b4a2",
+                        "inverse-surface": "#f7ddd4",
+                        "surface-container-highest": "#41312c",
+                        "on-tertiary-fixed-variant": "#004d66",
+                        "error": "#ffb4ab",
+                        "background": "#1d100c",
+                        "secondary": "#4fdbc8",
+                        "on-surface": "#f7ddd4",
+                        "surface-bright": "#463630",
+                        "surface-container-low": "#261813",
+                        "on-tertiary-fixed": "#001e2b",
+                        "inverse-on-surface": "#3c2d27",
+                        "on-secondary-fixed": "#00201c",
+                        "outline": "#a98a7f",
+                        "on-tertiary-container": "#003648",
+                        "on-background": "#f7ddd4",
+                        "surface-container": "#2a1c17",
+                        "surface": "#1d100c",
+                        "tertiary-container": "#00a5d7",
+                        "on-tertiary": "#003547",
+                        "secondary-fixed": "#71f8e4",
+                        "on-primary-fixed": "#380d00",
+                        "outline-variant": "#594138"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "xl": "32px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "md": "16px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        "data-sm": ["JetBrains Mono"],
+                        "data-lg": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "data-md": ["JetBrains Mono"],
+                        "display-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }],
+                        "data-sm": ["11px", { lineHeight: "14px", letterSpacing: "0em", fontWeight: "400" }],
+                        "data-lg": ["16px", { lineHeight: "20px", letterSpacing: "-0.02em", fontWeight: "500" }],
+                        "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0em", fontWeight: "400" }],
+                        "data-md": ["13px", { lineHeight: "18px", letterSpacing: "-0.01em", fontWeight: "500" }],
+                        "display-sm": ["18px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "label-caps": ["11px", { lineHeight: "12px", letterSpacing: "0.12em", fontWeight: "600" }],
+                        "display-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .masonry {
+            column-count: 1;
+            column-gap: 16px;
+        }
+        @media (min-width: 640px) { .masonry { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry { column-count: 3; } }
+        @media (min-width: 1280px) { .masonry { column-count: 4; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 16px; }
+        
+        .heatmap-cell {
+            aspect-ratio: 1;
+        }
+        .heatmap-1 { background-color: rgba(255, 107, 43, 0.1); }
+        .heatmap-2 { background-color: rgba(255, 107, 43, 0.3); }
+        .heatmap-3 { background-color: rgba(255, 107, 43, 0.5); }
+        .heatmap-4 { background-color: rgba(255, 107, 43, 0.7); }
+        .heatmap-5 { background-color: rgba(255, 107, 43, 0.9); }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 h-[48px] border-b border-[#2A2A2F] bg-[#141416] z-40 hidden md:flex items-center justify-between px-4 ml-[220px] w-[calc(100%-220px)]">
+<div class="font-jetbrains-mono text-xs uppercase tracking-widest text-[#FF6B2B]">
+            Forge AI
+        </div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#888896] hover:text-[#FF6B2B] cursor-pointer transition-colors" data-icon="search">search</span>
+<span class="material-symbols-outlined text-[#888896] hover:text-[#FF6B2B] cursor-pointer transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-[#888896] hover:text-[#FF6B2B] cursor-pointer transition-colors" data-icon="grid_view">grid_view</span>
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-[#2A2A2F]" data-alt="A small, circular avatar image of a professional individual against a neutral background. The lighting is studio quality, ensuring clear visibility for a high-contrast minimalist UI. This small graphical element is intended to serve as a user profile indicator in the top right corner of a dark-themed dashboard application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCweQfkZXwGzxXR6kwuOUuNvNn47F_FakYEnI4uqjpDyUbQZocaf_vl-p_dmxpSQqzNkHkiu3YElwK6YJ-OhzC8QluMPbq-cqGaSpVjW9cXtlSPiCxt9bQ6Y18kmjvjjn-BkgVtz5eMj9_1kVDuXn5rMiFvf8t93VqVuYB6MyEwpiHsoXNeR_wsrEgS_gexG0gPxNseN6F9I0XN1LM6oQmIn81nJNKsmcUQqIuJ5jww8Cwk4JbtJWw6MJYKu5A4nsMajjwzGMirQvs"/>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[220px] border-r border-[#2A2A2F] bg-[#141416] flex flex-col py-4 z-50">
+<div class="px-md mb-xl flex items-center space-x-sm">
+<span class="text-xl font-black tracking-tighter text-[#FF6B2B] uppercase">Forge</span>
+</div>
+<div class="px-md mb-lg">
+<button class="w-full bg-[#FF6B2B] text-[#0D0D0F] font-body-sm font-medium py-2 px-4 rounded hover:bg-primary transition-colors duration-150 ease-out flex items-center justify-center space-x-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Analysis</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="space-y-xs">
+<li>
+<a class="flex items-center space-x-md text-[#F2F2F2] border-l-2 border-[#FF6B2B] bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="index.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="ai-copilot.html">
+<span class="material-symbols-outlined">psychology</span>
+<span>Intelligence</span>
+</a>
+</li>
+<li>
+<a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="consumer-segments.html">
+<span class="material-symbols-outlined">groups</span>
+<span>Consumers</span>
+</a>
+</li>
+<li>
+<a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="festival-intel.html">
+<span class="material-symbols-outlined">lightbulb</span>
+<span>Innovation</span>
+</a>
+</li>
+<li>
+<a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="trend-radar.html">
+<span class="material-symbols-outlined">insights</span>
+<span>Analytics</span>
+</a>
+</li>
+<li class="border-t border-[#2A2A2F] pt-xs mt-xs">
+<span class="px-4 py-1 text-[10px] font-label-caps text-[#888896] uppercase tracking-wider">Tools</span>
+</li>
+<li>
+<a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="competitor-lens.html">
+<span class="material-symbols-outlined">visibility</span>
+<span>Competitor Lens</span>
+</a>
+</li>
+<li>
+<a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="settings.html"><span class="material-symbols-outlined">settings</span><span>Settings</span></a>
+</li>
+</ul>
+</div>
+<div class="mt-auto border-t border-[#2A2A2F] pt-sm">
+<ul class="space-y-xs">
+<li>
+<a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="#" onclick="showSupportModal(); return false;"><span class="material-symbols-outlined">help</span><span>Support</span></a>
+</li>
+<li>
+<a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="#" onclick="showAccountModal(); return false;"><span class="material-symbols-outlined">person</span><span>Account</span></a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Canvas --><main class="md:ml-[220px] pt-[48px] p-gutter h-screen overflow-y-auto">
+<div class="mb-6 flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Consumer Segments</h2>
+<p class="font-body-sm text-body-sm text-[#888896] mt-1">Live analysis of 14 key behavioral clusters</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-transparent border border-[#2A2A2F] text-[#F2F2F2] font-body-sm text-body-sm px-3 py-1.5 rounded hover:border-[#FF6B2B] transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filter
+                </button>
+<button class="bg-transparent border border-[#2A2A2F] text-[#F2F2F2] font-body-sm text-body-sm px-3 py-1.5 rounded hover:border-[#FF6B2B] transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">sort</span> Sort
+                </button>
+</div>
+</div>
+<div class="masonry">
+<!-- Card 1 (Active/Clicked state simulation for UI demonstration) -->
+<div class="masonry-item bg-[#1C1C1F] border border-[#FF6B2B] rounded-lg p-4 cursor-pointer relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-2 opacity-50"><span class="material-symbols-outlined text-sm">open_in_new</span></div>
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="font-data-sm text-data-sm text-[#FF6B2B]">#204</span>
+<h3 class="font-display-sm text-display-sm text-on-surface mt-1 leading-tight">Health-Conscious Millennials</h3>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div>
+<div class="font-label-caps text-label-caps text-[#888896]">SIZE</div>
+<div class="font-data-lg text-data-lg text-on-surface">2.4M</div>
+</div>
+<div>
+<div class="font-label-caps text-label-caps text-[#888896]">TIER</div>
+<div class="font-data-lg text-data-lg text-[#22C55E]">Tier 1</div>
+</div>
+</div>
+<div class="space-y-2 mb-4">
+<div class="font-label-caps text-label-caps text-[#888896]">ATTRIBUTES</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-[#0D0D0F] border border-[#2A2A2F] rounded text-xs text-[#F2F2F2] font-body-sm">Organic</span>
+<span class="px-2 py-1 bg-[#0D0D0F] border border-[#2A2A2F] rounded text-xs text-[#F2F2F2] font-body-sm">Subscription</span>
+<span class="px-2 py-1 bg-[#0D0D0F] border border-[#2A2A2F] rounded text-xs text-[#F2F2F2] font-body-sm">High-LTV</span>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-1">
+<span class="font-label-caps text-label-caps text-[#888896]">LOYALTY SCORE</span>
+<span class="font-data-sm text-data-sm text-on-surface">84/100</span>
+</div>
+<div class="h-1 bg-[#0D0D0F] w-full rounded overflow-hidden">
+<div class="h-full bg-[#FF6B2B] w-[84%]"></div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="masonry-item bg-[#141416] border border-[#2A2A2F] rounded-lg p-4 cursor-pointer hover:bg-[#1C1C1F] hover:border-[#FF6B2B] transition-colors group">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="font-data-sm text-data-sm text-[#888896] group-hover:text-[#FF6B2B] transition-colors">#108</span>
+<h3 class="font-display-sm text-display-sm text-on-surface mt-1 leading-tight">Value-Driven Families</h3>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div>
+<div class="font-label-caps text-label-caps text-[#888896]">SIZE</div>
+<div class="font-data-lg text-data-lg text-on-surface">5.1M</div>
+</div>
+<div>
+<div class="font-label-caps text-label-caps text-[#888896]">TIER</div>
+<div class="font-data-lg text-data-lg text-on-surface">Tier 2</div>
+</div>
+</div>
+<div class="space-y-2 mb-4">
+<div class="font-label-caps text-label-caps text-[#888896]">ATTRIBUTES</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-[#0D0D0F] border border-[#2A2A2F] rounded text-xs text-[#F2F2F2] font-body-sm">Bulk</span>
+<span class="px-2 py-1 bg-[#0D0D0F] border border-[#2A2A2F] rounded text-xs text-[#F2F2F2] font-body-sm">Promo-sensitive</span>
+<span class="px-2 py-1 bg-[#0D0D0F] border border-[#2A2A2F] rounded text-xs text-[#F2F2F2] font-body-sm">Weekend</span>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-1">
+<span class="font-label-caps text-label-caps text-[#888896]">LOYALTY SCORE</span>
+<span class="font-data-sm text-data-sm text-on-surface">62/100</span>
+</div>
+<div class="h-1 bg-[#0D0D0F] w-full rounded overflow-hidden">
+<div class="h-full bg-[#FF6B2B] w-[62%]"></div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="masonry-item bg-[#141416] border border-[#2A2A2F] rounded-lg p-4 cursor-pointer hover:bg-[#1C1C1F] hover:border-[#FF6B2B] transition-colors group">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="font-data-sm text-data-sm text-[#888896] group-hover:text-[#FF6B2B] transition-colors">#341</span>
+<h3 class="font-display-sm text-display-sm text-on-surface mt-1 leading-tight">Impulse Urbanites</h3>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div>
+<div class="font-label-caps text-label-caps text-[#888896]">SIZE</div>
+<div class="font-data-lg text-data-lg text-on-surface">1.2M</div>
+</div>
+<div>
+<div class="font-label-caps text-label-caps text-[#888896]">TIER</div>
+<div class="font-data-lg text-data-lg text-[#EF4444]">Tier 3</div>
+</div>
+</div>
+<div class="space-y-2 mb-4">
+<div class="font-label-caps text-label-caps text-[#888896]">ATTRIBUTES</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-[#0D0D0F] border border-[#2A2A2F] rounded text-xs text-[#F2F2F2] font-body-sm">Late-night</span>
+<span class="px-2 py-1 bg-[#0D0D0F] border border-[#2A2A2F] rounded text-xs text-[#F2F2F2] font-body-sm">App-first</span>
+<span class="px-2 py-1 bg-[#0D0D0F] border border-[#2A2A2F] rounded text-xs text-[#F2F2F2] font-body-sm">Snacks</span>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-1">
+<span class="font-label-caps text-label-caps text-[#888896]">LOYALTY SCORE</span>
+<span class="font-data-sm text-data-sm text-on-surface">45/100</span>
+</div>
+<div class="h-1 bg-[#0D0D0F] w-full rounded overflow-hidden">
+<div class="h-full bg-[#FF6B2B] w-[45%]"></div>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="masonry-item bg-[#141416] border border-[#2A2A2F] rounded-lg p-4 cursor-pointer hover:bg-[#1C1C1F] hover:border-[#FF6B2B] transition-colors group">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="font-data-sm text-data-sm text-[#888896] group-hover:text-[#FF6B2B] transition-colors">#092</span>
+<h3 class="font-display-sm text-display-sm text-on-surface mt-1 leading-tight">Eco-Warriors</h3>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div>
+<div class="font-label-caps text-label-caps text-[#888896]">SIZE</div>
+<div class="font-data-lg text-data-lg text-on-surface">0.8M</div>
+</div>
+<div>
+<div class="font-label-caps text-label-caps text-[#888896]">TIER</div>
+<div class="font-data-lg text-data-lg text-[#22C55E]">Tier 1</div>
+</div>
+</div>
+<div class="space-y-2 mb-4">
+<div class="font-label-caps text-label-caps text-[#888896]">ATTRIBUTES</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-[#0D0D0F] border border-[#2A2A2F] rounded text-xs text-[#F2F2F2] font-body-sm">Sustainable</span>
+<span class="px-2 py-1 bg-[#0D0D0F] border border-[#2A2A2F] rounded text-xs text-[#F2F2F2] font-body-sm">Premium</span>
+<span class="px-2 py-1 bg-[#0D0D0F] border border-[#2A2A2F] rounded text-xs text-[#F2F2F2] font-body-sm">Local</span>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-1">
+<span class="font-label-caps text-label-caps text-[#888896]">LOYALTY SCORE</span>
+<span class="font-data-sm text-data-sm text-on-surface">91/100</span>
+</div>
+<div class="h-1 bg-[#0D0D0F] w-full rounded overflow-hidden">
+<div class="h-full bg-[#FF6B2B] w-[91%]"></div>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="masonry-item bg-[#141416] border border-[#2A2A2F] rounded-lg p-4 cursor-pointer hover:bg-[#1C1C1F] hover:border-[#FF6B2B] transition-colors group">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="font-data-sm text-data-sm text-[#888896] group-hover:text-[#FF6B2B] transition-colors">#155</span>
+<h3 class="font-display-sm text-display-sm text-on-surface mt-1 leading-tight">Tech-Savvy Seniors</h3>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div>
+<div class="font-label-caps text-label-caps text-[#888896]">SIZE</div>
+<div class="font-data-lg text-data-lg text-on-surface">3.2M</div>
+</div>
+<div>
+<div class="font-label-caps text-label-caps text-[#888896]">TIER</div>
+<div class="font-data-lg text-data-lg text-on-surface">Tier 2</div>
+</div>
+</div>
+<div class="space-y-2 mb-4">
+<div class="font-label-caps text-label-caps text-[#888896]">ATTRIBUTES</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-[#0D0D0F] border border-[#2A2A2F] rounded text-xs text-[#F2F2F2] font-body-sm">Pharmacy</span>
+<span class="px-2 py-1 bg-[#0D0D0F] border border-[#2A2A2F] rounded text-xs text-[#F2F2F2] font-body-sm">Morning</span>
+<span class="px-2 py-1 bg-[#0D0D0F] border border-[#2A2A2F] rounded text-xs text-[#F2F2F2] font-body-sm">Desktop</span>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-1">
+<span class="font-label-caps text-label-caps text-[#888896]">LOYALTY SCORE</span>
+<span class="font-data-sm text-data-sm text-on-surface">78/100</span>
+</div>
+<div class="h-1 bg-[#0D0D0F] w-full rounded overflow-hidden">
+<div class="h-full bg-[#FF6B2B] w-[78%]"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Segment Profile Overlay (Simulated Open State) -->
+<div class="fixed inset-0 bg-[#0D0D0F]/80 z-[60] flex items-center justify-center p-4 backdrop-blur-sm hidden">
+<!-- Overlay is hidden for initial masonry view, but structured here to fulfill the prompt requirements if active -->
+<div class="bg-[#141416] border border-[#2A2A2F] rounded-lg w-full max-w-6xl max-h-[921px] flex flex-col overflow-hidden shadow-2xl">
+<!-- Header -->
+<div class="p-6 border-b border-[#2A2A2F] flex justify-between items-start bg-[#1C1C1F]">
+<div>
+<span class="font-data-sm text-data-sm text-[#FF6B2B] bg-[#FF6B2B]/10 px-2 py-1 rounded">CLUSTER #204</span>
+<h2 class="font-display-lg text-display-lg text-on-surface mt-2">Health-Conscious Millennials</h2>
+<p class="font-body-sm text-body-sm text-[#888896] mt-1">Highly engaged, premium-seeking demographic with strong organic preference.</p>
+</div>
+<button class="text-[#888896] hover:text-[#F2F2F2] transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Content Area -->
+<div class="flex-1 overflow-y-auto p-6">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Col 1: Radar Chart (Simulated) -->
+<div class="bg-[#0D0D0F] border border-[#2A2A2F] rounded p-4 flex flex-col">
+<h3 class="font-label-caps text-label-caps text-[#888896] mb-4 border-b border-[#2A2A2F] pb-2">BEHAVIORAL VECTORS</h3>
+<div class="flex-1 flex items-center justify-center relative min-h-[250px]">
+<!-- Simulated Radar Chart using CSS shapes and SVGs -->
+<svg class="w-full h-full max-w-[200px] text-[#2A2A2F]" viewbox="0 0 100 100">
+<!-- Grid -->
+<polygon fill="none" points="50,10 90,30 90,70 50,90 10,70 10,30" stroke="currentColor" stroke-width="0.5"></polygon>
+<polygon fill="none" points="50,30 70,40 70,60 50,70 30,60 30,40" stroke="currentColor" stroke-width="0.5"></polygon>
+<!-- Axes -->
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="50" y1="50" y2="10"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="90" y1="50" y2="30"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="90" y1="50" y2="70"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="50" y1="50" y2="90"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="10" y1="50" y2="70"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="10" y1="50" y2="30"></line>
+<!-- Data Polygon -->
+<polygon fill="rgba(255, 107, 43, 0.2)" points="50,20 85,35 75,65 50,85 25,60 20,40" stroke="#FF6B2B" stroke-width="1.5"></polygon>
+</svg>
+<!-- Labels -->
+<div class="absolute top-2 left-1/2 -translate-x-1/2 font-data-sm text-[9px] text-[#888896]">Organic</div>
+<div class="absolute top-1/4 right-2 font-data-sm text-[9px] text-[#888896]">Premium</div>
+<div class="absolute bottom-1/4 right-2 font-data-sm text-[9px] text-[#888896]">Loyalty</div>
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 font-data-sm text-[9px] text-[#888896]">Frequency</div>
+<div class="absolute bottom-1/4 left-2 font-data-sm text-[9px] text-[#888896]">Digital</div>
+<div class="absolute top-1/4 left-2 font-data-sm text-[9px] text-[#888896]">Discovery</div>
+</div>
+</div>
+<!-- Col 2: Bar Chart (SKU) -->
+<div class="bg-[#0D0D0F] border border-[#2A2A2F] rounded p-4 flex flex-col">
+<h3 class="font-label-caps text-label-caps text-[#888896] mb-4 border-b border-[#2A2A2F] pb-2">TOP SKU CATEGORIES</h3>
+<div class="flex-1 flex flex-col justify-between py-2 space-y-4">
+<!-- Bars -->
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-data-sm text-data-sm text-on-surface">Produce (Organic)</span>
+<span class="font-data-sm text-data-sm text-[#FF6B2B]">34%</span>
+</div>
+<div class="h-2 bg-[#141416] w-full rounded-sm overflow-hidden">
+<div class="h-full bg-[#FF6B2B]" style="width: 85%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-data-sm text-data-sm text-on-surface">Supplements</span>
+<span class="font-data-sm text-data-sm text-[#888896]">21%</span>
+</div>
+<div class="h-2 bg-[#141416] w-full rounded-sm overflow-hidden">
+<div class="h-full bg-[#4fdbc8]" style="width: 65%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-data-sm text-data-sm text-on-surface">Plant-based Dairy</span>
+<span class="font-data-sm text-data-sm text-[#888896]">18%</span>
+</div>
+<div class="h-2 bg-[#141416] w-full rounded-sm overflow-hidden">
+<div class="h-full bg-[#4fdbc8]" style="width: 55%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-data-sm text-data-sm text-on-surface">Functional Beverages</span>
+<span class="font-data-sm text-data-sm text-[#888896]">15%</span>
+</div>
+<div class="h-2 bg-[#141416] w-full rounded-sm overflow-hidden">
+<div class="h-full bg-[#4fdbc8]" style="width: 45%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-data-sm text-data-sm text-on-surface">Fitness Gear</span>
+<span class="font-data-sm text-data-sm text-[#888896]">12%</span>
+</div>
+<div class="h-2 bg-[#141416] w-full rounded-sm overflow-hidden">
+<div class="h-full bg-[#4fdbc8]" style="width: 35%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Col 3: Temporal Heatmap -->
+<div class="bg-[#0D0D0F] border border-[#2A2A2F] rounded p-4 flex flex-col">
+<div class="flex justify-between items-end mb-4 border-b border-[#2A2A2F] pb-2">
+<h3 class="font-label-caps text-label-caps text-[#888896]">TEMPORAL PURCHASING (4W)</h3>
+<span class="font-data-sm text-[10px] text-[#888896]">Vol Index</span>
+</div>
+<div class="flex-1 flex flex-col">
+<!-- Heatmap Grid (7 days x 4 weeks) -->
+<div class="flex mb-2">
+<div class="w-6"></div> <!-- Spacer for Y labels -->
+<div class="flex-1 grid grid-cols-7 gap-1 font-data-sm text-[9px] text-[#888896] text-center">
+<div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div><div>S</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-1">
+<!-- Week 1 -->
+<div class="flex gap-1 h-full">
+<div class="w-6 flex items-center justify-end pr-2 font-data-sm text-[9px] text-[#888896]">W1</div>
+<div class="flex-1 grid grid-cols-7 gap-1">
+<div class="heatmap-cell rounded-sm heatmap-1"></div>
+<div class="heatmap-cell rounded-sm heatmap-2"></div>
+<div class="heatmap-cell rounded-sm heatmap-1"></div>
+<div class="heatmap-cell rounded-sm heatmap-3"></div>
+<div class="heatmap-cell rounded-sm heatmap-4"></div>
+<div class="heatmap-cell rounded-sm heatmap-5"></div>
+<div class="heatmap-cell rounded-sm heatmap-5"></div>
+</div>
+</div>
+<!-- Week 2 -->
+<div class="flex gap-1 h-full">
+<div class="w-6 flex items-center justify-end pr-2 font-data-sm text-[9px] text-[#888896]">W2</div>
+<div class="flex-1 grid grid-cols-7 gap-1">
+<div class="heatmap-cell rounded-sm heatmap-2"></div>
+<div class="heatmap-cell rounded-sm heatmap-1"></div>
+<div class="heatmap-cell rounded-sm heatmap-2"></div>
+<div class="heatmap-cell rounded-sm heatmap-2"></div>
+<div class="heatmap-cell rounded-sm heatmap-5"></div>
+<div class="heatmap-cell rounded-sm heatmap-4"></div>
+<div class="heatmap-cell rounded-sm heatmap-3"></div>
+</div>
+</div>
+<!-- Week 3 -->
+<div class="flex gap-1 h-full">
+<div class="w-6 flex items-center justify-end pr-2 font-data-sm text-[9px] text-[#888896]">W3</div>
+<div class="flex-1 grid grid-cols-7 gap-1">
+<div class="heatmap-cell rounded-sm heatmap-1"></div>
+<div class="heatmap-cell rounded-sm heatmap-1"></div>
+<div class="heatmap-cell rounded-sm heatmap-1"></div>
+<div class="heatmap-cell rounded-sm heatmap-3"></div>
+<div class="heatmap-cell rounded-sm heatmap-4"></div>
+<div class="heatmap-cell rounded-sm heatmap-5"></div>
+<div class="heatmap-cell rounded-sm heatmap-4"></div>
+</div>
+</div>
+<!-- Week 4 -->
+<div class="flex gap-1 h-full">
+<div class="w-6 flex items-center justify-end pr-2 font-data-sm text-[9px] text-[#888896]">W4</div>
+<div class="flex-1 grid grid-cols-7 gap-1">
+<div class="heatmap-cell rounded-sm heatmap-2"></div>
+<div class="heatmap-cell rounded-sm heatmap-3"></div>
+<div class="heatmap-cell rounded-sm heatmap-2"></div>
+<div class="heatmap-cell rounded-sm heatmap-4"></div>
+<div class="heatmap-cell rounded-sm heatmap-5"></div>
+<div class="heatmap-cell rounded-sm heatmap-5"></div>
+<div class="heatmap-cell rounded-sm heatmap-2"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer CTA -->
+<div class="p-4 border-t border-[#2A2A2F] bg-[#141416] flex justify-end">
+<button class="bg-[#FF6B2B] text-[#0D0D0F] font-inter text-sm font-medium py-2 px-6 rounded transition-colors hover:bg-opacity-90 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+                    Generate Product Ideas
+                </button>
+</div>
+</div>
+</div>
+<script src='api-client.js'></script>
+
+<!-- Support Modal -->
+<div id="support-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+  <div class="bg-[#141416] border border-[#2A2A2F] rounded-lg p-6 w-full max-w-md mx-4">
+    <h2 class="text-xl font-bold text-on-surface mb-4 flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary">help</span>
+      Support
+    </h2>
+    <div class="space-y-4">
+      <div class="p-4 bg-surface rounded border border-[#2A2A2F]">
+        <p class="text-sm text-[#888896] mb-2">Documentation</p>
+        <a href="#" class="text-primary hover:underline">View API Documentation</a>
+      </div>
+      <div class="p-4 bg-surface rounded border border-[#2A2A2F]">
+        <p class="text-sm text-[#888896] mb-2">Contact</p>
+        <p class="text-on-surface">support@forgeai.com</p>
+      </div>
+      <div class="p-4 bg-surface rounded border border-[#2A2A2F]">
+        <p class="text-sm text-[#888896] mb-2">Version</p>
+        <p class="text-on-surface">Forge AI v1.0.0</p>
+      </div>
+    </div>
+    <button onclick="closeSupportModal()" class="mt-6 w-full py-2 bg-primary-container text-on-primary rounded hover:opacity-90 transition-opacity">Close</button>
+  </div>
+</div>
+
+<!-- Account Modal -->
+<div id="account-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+  <div class="bg-[#141416] border border-[#2A2A2F] rounded-lg p-6 w-full max-w-md mx-4">
+    <h2 class="text-xl font-bold text-on-surface mb-4 flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary">person</span>
+      Account
+    </h2>
+    <div class="flex items-center gap-4 mb-6">
+      <div class="w-16 h-16 rounded-full bg-surface-container-high border border-[#2A2A2F] overflow-hidden">
+        <img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc9sKPOBoJj9raabCRjyhwRYm-Oi966W7Y4JUlWR6H5dVnSXckXzLGEGwxViklfDrVz7uo1jEsgqy7cdX42G5vcnbkOU1zCWbQaCaXG_pxQ0wb0nJk_4IYB1mIAr3A3Rf4_gYqPlArzPzjQJTuP0Qq3EDqEUtiOvLEQJHq2mrlR9lbyDHw48zKVZ8Crg8d0sop-k-TkJVh8MW9BZj1-1Q9eg21jPwalOFf88QRlsUOgLUcJm3s7xGFW6_pJBdytxULhsNdqoHEJRs"/>
+      </div>
+      <div>
+        <p class="text-on-surface font-medium">Admin User</p>
+        <p class="text-sm text-[#888896]">admin@forgeai.com</p>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <button class="w-full py-2 px-4 bg-[#2A2A2F] text-on-surface rounded hover:bg-[#3A3A3F] transition-colors text-left flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">edit</span>Edit Profile
+      </button>
+      <button class="w-full py-2 px-4 bg-[#2A2A2F] text-on-surface rounded hover:bg-[#3A3A3F] transition-colors text-left flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">key</span>Change Password
+      </button>
+      <button class="w-full py-2 px-4 bg-[#2A2A2F] text-on-surface rounded hover:bg-[#3A3A3F] transition-colors text-left flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">logout</span>Logout
+      </button>
+    </div>
+    <button onclick="closeAccountModal()" class="mt-6 w-full py-2 bg-primary-container text-on-primary rounded hover:opacity-90 transition-opacity">Close</button>
+  </div>
+</div>
+
+<!-- Notifications Panel -->
+<div id="notifications-panel" class="fixed top-[48px] right-4 w-80 bg-[#141416] border border-[#2A2A2F] rounded-lg shadow-xl z-50 hidden">
+  <div class="p-4 border-b border-[#2A2A2F] flex justify-between items-center">
+    <h3 class="font-semibold text-on-surface">Notifications</h3>
+    <button onclick="closeNotifications()" class="text-[#888896] hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+  </div>
+  <div class="p-4 space-y-3 max-h-96 overflow-y-auto">
+    <div class="p-3 bg-surface rounded border border-[#2A2A2F]">
+      <p class="text-sm text-on-surface">New forecast data available</p>
+      <p class="text-xs text-[#888896]">2 minutes ago</p>
+    </div>
+    <div class="p-3 bg-surface rounded border border-[#2A2A2F]">
+      <p class="text-sm text-on-surface">Anomaly detected in SKU-4521</p>
+      <p class="text-xs text-[#888896]">15 minutes ago</p>
+    </div>
+    <div class="p-3 bg-surface rounded border border-[#2A2A2F]">
+      <p class="text-sm text-on-surface">System backup completed</p>
+      <p class="text-xs text-[#888896]">1 hour ago</p>
+    </div>
+  </div>
+</div>
+
+<!-- Grid Menu -->
+<div id="grid-menu" class="fixed top-[48px] right-4 w-64 bg-[#141416] border border-[#2A2A2F] rounded-lg shadow-xl z-50 hidden">
+  <div class="p-4 grid grid-cols-3 gap-2">
+    <a href="index.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+      <span class="material-symbols-outlined text-primary mb-1">dashboard</span>
+      <span class="text-xs text-on-surface">Dashboard</span>
+    </a>
+    <a href="ai-copilot.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+      <span class="material-symbols-outlined text-primary mb-1">psychology</span>
+      <span class="text-xs text-on-surface">AI Copilot</span>
+    </a>
+    <a href="trend-radar.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+      <span class="material-symbols-outlined text-primary mb-1">insights</span>
+      <span class="text-xs text-on-surface">Trends</span>
+    </a>
+    <a href="consumer-segments.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+      <span class="material-symbols-outlined text-primary mb-1">groups</span>
+      <span class="text-xs text-on-surface">Consumers</span>
+    </a>
+    <a href="competitor-lens.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+      <span class="material-symbols-outlined text-primary mb-1">visibility</span>
+      <span class="text-xs text-on-surface">Competitor</span>
+    </a>
+    <a href="festival-intel.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+      <span class="material-symbols-outlined text-primary mb-1">lightbulb</span>
+      <span class="text-xs text-on-surface">Innovation</span>
+    </a>
+  </div>
+</div>
+
+<script>
+// Modal Functions
+function showSupportModal() {
+  document.getElementById('support-modal').classList.remove('hidden');
+}
+function closeSupportModal() {
+  document.getElementById('support-modal').classList.add('hidden');
+}
+function showAccountModal() {
+  document.getElementById('account-modal').classList.remove('hidden');
+}
+function closeAccountModal() {
+  document.getElementById('account-modal').classList.add('hidden');
+}
+function showNotifications() {
+  const panel = document.getElementById('notifications-panel');
+  panel.classList.toggle('hidden');
+  document.getElementById('grid-menu')?.classList.add('hidden');
+}
+function closeNotifications() {
+  document.getElementById('notifications-panel').classList.add('hidden');
+}
+function showGridMenu() {
+  const menu = document.getElementById('grid-menu');
+  menu.classList.toggle('hidden');
+  document.getElementById('notifications-panel')?.classList.add('hidden');
+}
+function showAccountMenu() {
+  showAccountModal();
+}
+
+// Close modals when clicking outside
+window.onclick = function(event) {
+  if (event.target.id === 'support-modal') closeSupportModal();
+  if (event.target.id === 'account-modal') closeAccountModal();
+}
+
+// Close panels when clicking outside
+window.addEventListener('click', function(e) {
+  if (!e.target.closest('#notifications-panel') && !e.target.closest('[onclick*="showNotifications"]')) {
+    const panel = document.getElementById('notifications-panel');
+    if (panel) panel.classList.add('hidden');
+  }
+  if (!e.target.closest('#grid-menu') && !e.target.closest('[onclick*="showGridMenu"]')) {
+    const menu = document.getElementById('grid-menu');
+    if (menu) menu.classList.add('hidden');
+  }
+});
+</script>
+</body></html>

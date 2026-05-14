@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trend Radar - Forge Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#ffb59a",
+                        "on-surface": "#f7ddd4",
+                        "on-secondary-fixed": "#00201c",
+                        "inverse-primary": "#a83900",
+                        "on-primary": "#5b1b00",
+                        "on-secondary-fixed-variant": "#005048",
+                        "on-secondary": "#003731",
+                        "tertiary-fixed-dim": "#71d2ff",
+                        "surface-container-low": "#261813",
+                        "on-error": "#690005",
+                        "on-background": "#f7ddd4",
+                        "inverse-surface": "#f7ddd4",
+                        "on-primary-container": "#5c1c00",
+                        "inverse-on-surface": "#3c2d27",
+                        "on-tertiary": "#003547",
+                        "on-primary-fixed-variant": "#802a00",
+                        "surface": "#1d100c",
+                        "on-surface-variant": "#e2bfb3",
+                        "surface-container-highest": "#41312c",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#c0e8ff",
+                        "tertiary-container": "#00a5d7",
+                        "surface-container": "#2a1c17",
+                        "surface-container-high": "#352721",
+                        "background": "#1d100c",
+                        "primary-container": "#ff6b2b",
+                        "surface-container-lowest": "#170b07",
+                        "on-tertiary-fixed-variant": "#004d66",
+                        "outline-variant": "#594138",
+                        "error-container": "#93000a",
+                        "secondary-fixed": "#71f8e4",
+                        "on-tertiary-fixed": "#001e2b",
+                        "on-primary-fixed": "#380d00",
+                        "outline": "#a98a7f",
+                        "surface-tint": "#ffb59a",
+                        "on-secondary-container": "#003f38",
+                        "secondary": "#4fdbc8",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#71d2ff",
+                        "surface-bright": "#463630",
+                        "surface-dim": "#1d100c",
+                        "surface-variant": "#41312c",
+                        "secondary-container": "#04b4a2",
+                        "primary": "#ffb59a",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "on-tertiary-container": "#003648",
+                        "primary-fixed": "#ffdbce"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "display-sm": ["Inter"],
+                        "data-md": ["JetBrains Mono"],
+                        "data-lg": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "data-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["11px", { "lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "display-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "data-md": ["13px", { "lineHeight": "18px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "data-lg": ["16px", { "lineHeight": "20px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                        "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "data-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0em", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0D0D0F; color: #F2F2F2; margin: 0; padding: 0; height: 100vh; overflow: hidden; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        /* Custom Scrollbar for tight panels */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: #0D0D0F; }
+        ::-webkit-scrollbar-thumb { background: #2A2A2F; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #41312c; }
+    </style>
+</head>
+<body class="flex flex-col text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 h-[48px] border-b border-[#2A2A2F] flat no shadows bg-[#141416] flex items-center justify-between px-4 ml-[220px] w-[calc(100%-220px)] z-20">
+<div class="hidden font-jetbrains-mono text-xs uppercase tracking-widest text-[#FF6B2B]">Forge AI</div>
+<!-- Live Ticker Simulation -->
+<div class="flex-1 overflow-hidden whitespace-nowrap flex items-center gap-6 px-4">
+<span class="font-data-md text-data-md text-[#888896]">SYS_STAT: <span class="text-[#22C55E]">OPTIMAL</span></span>
+<span class="font-data-md text-data-md text-[#888896]">DATA_INGEST: <span class="text-[#F2F2F2]">1.2TB/s</span></span>
+<span class="font-data-md text-data-md text-[#888896]">LATEST_SIGNAL: <span class="text-primary-container">#SYNTH_BIO</span></span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-[#888896] hover:border-[#FF6B2B] transition-colors focus-within:border-[#FF6B2B]">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-[#888896] hover:border-[#FF6B2B] transition-colors focus-within:border-[#FF6B2B]">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+</button>
+<div class="w-6 h-6 rounded-full bg-[#2A2A2F] border border-[#2A2A2F] overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A tightly cropped, high-contrast black and white portrait of a person's face, conveying a serious and professional mood. The lighting is harsh and dramatic, emphasizing facial features, fitting a brutalist technical platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-vgN6ddOPKW0923XujuyLLP1wDWAUAKksdIIm82DWtj0VWv4UNOq1-Yje8r95HfOHoE4H0doHe8Eq5fJewvnfVc_xAEKJlmFOBtKWTPItcAU9KA2xtalz1Dh3RYkyQKWQbNYGrZEusGbkjU4Lfn7_1PVCSHE6dTY7xyUxmX29Q6Gw0fvat9EkjI1fifREPX528o1-iRTT6pZj0vWXaoaRNPC6oam9FV5UidlM9fZlLZ-L2lLhYCGKTd5jc1IKdUDt9N6_8uXPYlU"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[220px] border-r border-[#2A2A2F] flat no shadows bg-[#141416] border-r border-[#2A2A2F] flex flex-col h-full py-4 z-30">
+<div class="px-4 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-[#1C1C1F] border border-[#2A2A2F] flex items-center justify-center text-[#FF6B2B]">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+</div>
+<span class="text-xl font-black tracking-tighter text-[#FF6B2B] uppercase">Forge</span>
+</div>
+<button class="mx-4 mb-6 bg-[#FF6B2B] text-[#0D0D0F] hover:bg-[#a83900] transition-colors rounded-DEFAULT px-4 py-2 font-label-caps text-label-caps flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="add">add</span>
+            New Analysis
+        </button>
+<div class="flex-1 flex flex-col gap-1 overflow-y-auto">
+<a class="text-[#888896] hover:text-[#F2F2F2] px-4 py-2 transition-colors hover:bg-[#1C1C1F] transition-all duration-150 ease-out font-inter text-sm tracking-tight font-medium flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="dashboard">dashboard</span> Overview
+            </a>
+<a class="text-[#F2F2F2] border-l-2 border-[#FF6B2B] bg-[#1C1C1F] transition-all duration-150 ease-out font-inter text-sm tracking-tight font-medium flex items-center gap-3 px-[14px] py-2" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="psychology">psychology</span> Intelligence
+            </a>
+<a class="text-[#888896] hover:text-[#F2F2F2] px-4 py-2 transition-colors hover:bg-[#1C1C1F] transition-all duration-150 ease-out font-inter text-sm tracking-tight font-medium flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="groups">groups</span> Consumers
+            </a>
+<a class="text-[#888896] hover:text-[#F2F2F2] px-4 py-2 transition-colors hover:bg-[#1C1C1F] transition-all duration-150 ease-out font-inter text-sm tracking-tight font-medium flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="lightbulb">lightbulb</span> Innovation
+            </a>
+<a class="text-[#888896] hover:text-[#F2F2F2] px-4 py-2 transition-colors hover:bg-[#1C1C1F] transition-all duration-150 ease-out font-inter text-sm tracking-tight font-medium flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="insights">insights</span> Analytics
+            </a>
+<a class="text-[#888896] hover:text-[#F2F2F2] px-4 py-2 transition-colors hover:bg-[#1C1C1F] transition-all duration-150 ease-out font-inter text-sm tracking-tight font-medium flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="settings">settings</span> Settings
+            </a>
+</div>
+<div class="mt-auto border-t border-[#2A2A2F] pt-4 flex flex-col gap-1">
+<a class="text-[#888896] hover:text-[#F2F2F2] px-4 py-2 transition-colors hover:bg-[#1C1C1F] transition-all duration-150 ease-out font-inter text-sm tracking-tight font-medium flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="help">help</span> Support
+            </a>
+<a class="text-[#888896] hover:text-[#F2F2F2] px-4 py-2 transition-colors hover:bg-[#1C1C1F] transition-all duration-150 ease-out font-inter text-sm tracking-tight font-medium flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="person">person</span> Account
+            </a>
+</div>
+</nav>
+<!-- Main Layout Area -->
+<main class="ml-[220px] mt-[48px] h-[calc(100vh-48px)] flex w-[calc(100%-220px)]">
+<!-- LEFT PANEL: Filter & List (40%) -->
+<section class="w-[40%] min-w-[320px] border-r border-[#2A2A2F] bg-[#0D0D0F] flex flex-col">
+<!-- Filter Header -->
+<div class="p-4 border-b border-[#2A2A2F] bg-[#141416]">
+<div class="flex justify-between items-center mb-4">
+<h1 class="font-display-sm text-display-sm text-on-surface">Trend Radar</h1>
+<div class="flex gap-1 bg-[#0D0D0F] p-1 border border-[#2A2A2F] rounded-DEFAULT">
+<button class="px-2 py-1 text-label-caps font-label-caps text-[#888896] hover:text-on-surface transition-colors">1W</button>
+<button class="px-2 py-1 text-label-caps font-label-caps text-on-surface bg-[#1C1C1F] border border-[#2A2A2F] rounded-[2px]">4W</button>
+<button class="px-2 py-1 text-label-caps font-label-caps text-[#888896] hover:text-on-surface transition-colors">12W</button>
+<button class="px-2 py-1 text-label-caps font-label-caps text-[#888896] hover:text-on-surface transition-colors">52W</button>
+</div>
+</div>
+<!-- Category Pills (Checkboxes visually) -->
+<div class="flex flex-wrap gap-2 mb-4">
+<button class="border border-primary-container bg-primary-container/10 text-primary-container px-3 py-1 rounded-full text-label-caps font-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="check">check</span> Materials
+                    </button>
+<button class="border border-[#2A2A2F] text-[#888896] hover:border-[#888896] px-3 py-1 rounded-full text-label-caps font-label-caps">Energy</button>
+<button class="border border-[#2A2A2F] text-[#888896] hover:border-[#888896] px-3 py-1 rounded-full text-label-caps font-label-caps">Logistics</button>
+<button class="border border-[#2A2A2F] text-[#888896] hover:border-[#888896] px-3 py-1 rounded-full text-label-caps font-label-caps">Retail</button>
+</div>
+<!-- Confidence Slider Area -->
+<div class="flex items-center gap-3">
+<span class="text-label-caps font-label-caps text-[#888896] w-20">CONFIDENCE</span>
+<input class="w-full h-1 bg-[#2A2A2F] rounded-full appearance-none outline-none accent-primary-container" max="100" min="0" type="range" value="75"/>
+<span class="font-data-md text-data-md text-on-surface w-10 text-right">75%</span>
+</div>
+</div>
+<!-- List Area -->
+<div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
+<!-- TrendSignal Card 1 (Active/Selected) -->
+<div class="bg-[#1C1C1F] border border-primary-container rounded-lg p-4 cursor-pointer relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container"></div>
+<div class="flex justify-between items-start mb-2">
+<div>
+<div class="text-label-caps font-label-caps text-primary-container mb-1">MATERIALS</div>
+<h3 class="font-display-sm text-display-sm text-on-surface leading-tight">Carbon Capture Mesh</h3>
+</div>
+<div class="bg-primary-container text-[#0D0D0F] font-data-md text-data-md px-2 py-0.5 rounded-DEFAULT">
+                            +42% WoW
+                        </div>
+</div>
+<!-- Sparkline Mock -->
+<div class="h-8 w-full border-b border-dashed border-[#2A2A2F] relative my-3 flex items-end justify-between px-1">
+<div class="w-1 bg-[#2A2A2F] h-[20%]"></div>
+<div class="w-1 bg-[#2A2A2F] h-[30%]"></div>
+<div class="w-1 bg-[#2A2A2F] h-[25%]"></div>
+<div class="w-1 bg-[#2A2A2F] h-[40%]"></div>
+<div class="w-1 bg-[#2A2A2F] h-[60%]"></div>
+<div class="w-1 bg-[#2A2A2F] h-[55%]"></div>
+<div class="w-1 bg-primary-container h-[90%] relative">
+<div class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-primary-container animate-pulse"></div>
+</div>
+</div>
+<div class="flex gap-2">
+<span class="border border-[#2A2A2F] text-[#888896] px-2 py-0.5 rounded text-[10px] font-label-caps">CA</span>
+<span class="border border-[#2A2A2F] text-[#888896] px-2 py-0.5 rounded text-[10px] font-label-caps">NY</span>
+<span class="border border-[#2A2A2F] text-[#888896] px-2 py-0.5 rounded text-[10px] font-label-caps">TX</span>
+</div>
+</div>
+<!-- TrendSignal Card 2 -->
+<div class="bg-[#141416] border border-[#2A2A2F] hover:border-[#888896] rounded-lg p-4 cursor-pointer transition-colors">
+<div class="flex justify-between items-start mb-2">
+<div>
+<div class="text-label-caps font-label-caps text-[#888896] mb-1">ENERGY</div>
+<h3 class="font-display-sm text-display-sm text-on-surface leading-tight">Micro-Grid Storage</h3>
+</div>
+<div class="border border-[#2A2A2F] text-on-surface font-data-md text-data-md px-2 py-0.5 rounded-DEFAULT">
+                            +18% WoW
+                        </div>
+</div>
+<div class="h-8 w-full border-b border-dashed border-[#2A2A2F] relative my-3 flex items-end justify-between px-1 opacity-50">
+<div class="w-1 bg-[#2A2A2F] h-[40%]"></div>
+<div class="w-1 bg-[#2A2A2F] h-[45%]"></div>
+<div class="w-1 bg-[#2A2A2F] h-[50%]"></div>
+<div class="w-1 bg-[#2A2A2F] h-[55%]"></div>
+<div class="w-1 bg-[#2A2A2F] h-[60%]"></div>
+<div class="w-1 bg-[#2A2A2F] h-[65%]"></div>
+<div class="w-1 bg-[#888896] h-[70%]"></div>
+</div>
+<div class="flex gap-2">
+<span class="border border-[#2A2A2F] text-[#888896] px-2 py-0.5 rounded text-[10px] font-label-caps">TX</span>
+<span class="border border-[#2A2A2F] text-[#888896] px-2 py-0.5 rounded text-[10px] font-label-caps">NV</span>
+</div>
+</div>
+</div>
+</section>
+<!-- RIGHT PANEL: Bubble Chart Canvas (60%) -->
+<section class="flex-1 bg-[#0D0D0F] relative overflow-hidden flex flex-col">
+<!-- Chart Area Header -->
+<div class="p-4 border-b border-[#2A2A2F] bg-[#0D0D0F] flex justify-between items-center h-[73px]">
+<div class="font-data-lg text-data-lg text-[#888896]">Global Scatter Matrix</div>
+<div class="flex items-center gap-4 text-label-caps font-label-caps text-[#888896]">
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-primary-container"></div> Materials</div>
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-secondary"></div> Energy</div>
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full border border-[#888896]"></div> Other</div>
+</div>
+</div>
+<!-- Canvas Grid & Chart -->
+<div class="flex-1 relative p-8">
+<!-- Grid Lines -->
+<div class="absolute inset-8 border-l border-b border-[#2A2A2F]"></div>
+<!-- Quadrant lines -->
+<div class="absolute top-1/2 left-8 right-8 border-t border-dashed border-[#2A2A2F]"></div>
+<div class="absolute left-1/2 top-8 bottom-8 border-l border-dashed border-[#2A2A2F]"></div>
+<!-- Quadrant Labels -->
+<div class="absolute top-10 left-10 text-label-caps font-label-caps text-[#41312c]">EMERGING</div>
+<div class="absolute top-10 right-10 text-label-caps font-label-caps text-[#41312c]">ESTABLISHED</div>
+<div class="absolute bottom-10 left-10 text-label-caps font-label-caps text-[#41312c]">DORMANT</div>
+<div class="absolute bottom-10 right-10 text-label-caps font-label-caps text-[#41312c]">FADING</div>
+<!-- Axis Labels -->
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 font-data-sm text-data-sm text-[#888896]">Trend Age (Days)</div>
+<div class="absolute left-[-40px] top-1/2 -rotate-90 font-data-sm text-data-sm text-[#888896]">Growth Rate (% WoW)</div>
+<!-- Bubbles -->
+<!-- Active Bubble -->
+<div class="absolute top-[20%] left-[30%] w-16 h-16 rounded-full bg-primary-container/20 border-2 border-primary-container flex items-center justify-center cursor-pointer transform -translate-x-1/2 -translate-y-1/2 z-10 shadow-[0_0_15px_rgba(255,107,43,0.3)]">
+<span class="font-data-md text-data-md text-primary-container">+42</span>
+</div>
+<!-- Secondary Bubbles -->
+<div class="absolute top-[40%] left-[60%] w-12 h-12 rounded-full bg-secondary/10 border border-secondary flex items-center justify-center cursor-pointer transform -translate-x-1/2 -translate-y-1/2">
+<span class="font-data-sm text-data-sm text-secondary">+18</span>
+</div>
+<div class="absolute top-[70%] left-[20%] w-8 h-8 rounded-full bg-[#1C1C1F] border border-[#888896] flex items-center justify-center cursor-pointer transform -translate-x-1/2 -translate-y-1/2"></div>
+<div class="absolute top-[60%] left-[80%] w-20 h-20 rounded-full bg-[#1C1C1F] border border-[#888896] opacity-50 flex items-center justify-center cursor-pointer transform -translate-x-1/2 -translate-y-1/2"></div>
+</div>
+<!-- Detail Drawer (NavigationDrawer pattern applied locally) -->
+<aside class="absolute right-0 top-0 h-full w-[400px] border-l border-[#2A2A2F] flat no shadows bg-[#141416] flex flex-col p-4 transform transition-transform duration-300 ease-in-out translate-x-0 z-20 shadow-[-10px_0_30px_rgba(0,0,0,0.5)]">
+<!-- Drawer Header -->
+<div class="flex justify-between items-start mb-6 border-b border-[#2A2A2F] pb-4">
+<div>
+<div class="font-label-caps text-label-caps text-primary-container mb-1">MATERIAL SIGNAL</div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Carbon Capture Mesh</h2>
+<div class="font-data-md text-data-md text-[#888896] mt-1">ID: #CCM-8821-X</div>
+</div>
+<button class="text-[#888896] hover:text-on-surface transition-colors p-1">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Drawer Content scrollable -->
+<div class="flex-1 overflow-y-auto pr-2 flex flex-col gap-6">
+<!-- Stats Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-[#0D0D0F] border border-[#2A2A2F] rounded p-3">
+<div class="font-label-caps text-label-caps text-[#888896] mb-1">VELOCITY</div>
+<div class="font-data-lg text-data-lg text-primary-container">42.8% <span class="material-symbols-outlined text-[14px] align-middle" data-icon="trending_up">trending_up</span></div>
+</div>
+<div class="bg-[#0D0D0F] border border-[#2A2A2F] rounded p-3">
+<div class="font-label-caps text-label-caps text-[#888896] mb-1">MATURITY</div>
+<div class="font-data-lg text-data-lg text-on-surface">Emerging</div>
+</div>
+</div>
+<!-- Timeline Chart Stub -->
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface mb-2">Signal Velocity (12W)</h4>
+<div class="h-32 bg-[#0D0D0F] border border-[#2A2A2F] rounded p-2 relative flex items-end">
+<!-- Faux Line Chart -->
+<svg class="w-full h-full absolute inset-0 p-2" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M0,80 Q20,70 40,60 T60,50 T80,30 T100,10" fill="none" stroke="#FF6B2B" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- State Breakdown -->
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface mb-2">Regional Concentration</h4>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="font-data-sm text-data-sm text-[#888896] w-6">CA</span>
+<div class="flex-1 h-2 bg-[#2A2A2F] rounded-full overflow-hidden">
+<div class="h-full bg-primary-container" style="width: 45%;"></div>
+</div>
+<span class="font-data-sm text-data-sm text-on-surface w-8 text-right">45%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-data-sm text-data-sm text-[#888896] w-6">NY</span>
+<div class="flex-1 h-2 bg-[#2A2A2F] rounded-full overflow-hidden">
+<div class="h-full bg-primary-container opacity-80" style="width: 30%;"></div>
+</div>
+<span class="font-data-sm text-data-sm text-on-surface w-8 text-right">30%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-data-sm text-data-sm text-[#888896] w-6">TX</span>
+<div class="flex-1 h-2 bg-[#2A2A2F] rounded-full overflow-hidden">
+<div class="h-full bg-primary-container opacity-60" style="width: 15%;"></div>
+</div>
+<span class="font-data-sm text-data-sm text-on-surface w-8 text-right">15%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Fixed Footer CTA -->
+<div class="mt-4 pt-4 border-t border-[#2A2A2F]">
+<button class="w-full bg-primary-container text-[#0D0D0F] hover:bg-[#a83900] transition-colors rounded-DEFAULT px-4 py-3 font-label-caps text-label-caps font-bold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="playlist_add">playlist_add</span>
+                        ADD TO INNOVATION PIPELINE
+                    </button>
+</div>
+</aside>
+</section>
+</main>
+</body></html>

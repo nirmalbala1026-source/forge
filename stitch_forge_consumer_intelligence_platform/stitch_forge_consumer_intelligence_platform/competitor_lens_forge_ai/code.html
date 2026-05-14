@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Forge AI - Competitor Lens</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#71d2ff",
+                        "secondary": "#4fdbc8",
+                        "on-surface-variant": "#e2bfb3",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#003547",
+                        "primary-container": "#ff6b2b",
+                        "on-primary": "#5b1b00",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#71d2ff",
+                        "inverse-primary": "#a83900",
+                        "surface-bright": "#463630",
+                        "primary-fixed-dim": "#ffb59a",
+                        "on-secondary-fixed-variant": "#005048",
+                        "on-secondary-fixed": "#00201c",
+                        "surface-container-highest": "#41312c",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "on-tertiary-fixed-variant": "#004d66",
+                        "on-tertiary-fixed": "#001e2b",
+                        "on-secondary": "#003731",
+                        "secondary-container": "#04b4a2",
+                        "on-primary-fixed-variant": "#802a00",
+                        "inverse-on-surface": "#3c2d27",
+                        "surface-container": "#2a1c17",
+                        "on-tertiary-container": "#003648",
+                        "background": "#0D0D0F", 
+                        "surface": "#141416", 
+                        "on-secondary-container": "#003f38",
+                        "on-primary-fixed": "#380d00",
+                        "tertiary-fixed": "#c0e8ff",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#1C1C1F", 
+                        "surface-dim": "#0D0D0F", 
+                        "surface-container-lowest": "#170b07",
+                        "primary": "#FF6B2B", 
+                        "inverse-surface": "#f7ddd4",
+                        "on-primary-container": "#0D0D0F", 
+                        "surface-tint": "#ffb59a",
+                        "outline-variant": "#2A2A2F", 
+                        "surface-container-high": "#352721",
+                        "primary-fixed": "#ffdbce",
+                        "on-surface": "#F2F2F2", 
+                        "secondary-fixed": "#71f8e4",
+                        "on-background": "#F2F2F2", 
+                        "outline": "#2A2A2F", 
+                        "tertiary-container": "#00a5d7",
+                        "on-error": "#690005",
+                        "surface-container-low": "#261813"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "data-lg": ["JetBrains Mono"],
+                        "data-sm": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "data-md": ["JetBrains Mono"],
+                        "label-caps": ["Inter"],
+                        "display-sm": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "data-lg": ["16px", { "lineHeight": "20px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                        "data-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "data-md": ["13px", { "lineHeight": "18px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "label-caps": ["11px", { "lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "display-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0D0D0F; color: #F2F2F2; }
+        .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr; -webkit-font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen overflow-x-hidden selection:bg-primary selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 h-[48px] border-b border-[#2A2A2F] bg-[#141416] text-[#FF6B2B] font-label-caps uppercase flex items-center justify-between px-4 ml-[220px] w-[calc(100%-220px)] z-50">
+<div class="flex items-center space-x-4 flex-1">
+<span class="material-symbols-outlined text-[#888896]">search</span>
+<div class="flex items-center space-x-xs overflow-hidden text-[#888896] w-full max-w-2xl font-data-sm text-data-sm">
+<span class="text-primary font-data-sm text-data-sm">SYS_TICK:</span>
+<marquee class="w-full" scrollamount="3">
+<span class="text-[#22C55E]">COMP_A +1.2%</span>     
+                    <span class="text-[#EF4444]">BRAND_X -0.4%</span>    
+                    <span class="text-[#22C55E]">MARKET_VOL +5.5%</span>    
+                    <span class="text-[#888896]">DATA_INGEST: STABLE</span>
+</marquee>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-[#888896] hover:border-[#FF6B2B] transition-colors focus-within:border-[#FF6B2B]"><span class="material-symbols-outlined text-lg" data-icon="notifications">notifications</span></button>
+<button class="text-[#888896] hover:border-[#FF6B2B] transition-colors focus-within:border-[#FF6B2B]"><span class="material-symbols-outlined text-lg" data-icon="grid_view">grid_view</span></button>
+<div class="w-sm h-sm rounded bg-[#2A2A2F] overflow-hidden ml-md border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover opacity-80 mix-blend-luminosity" data-alt="A small, square profile picture of a professional user, isolated on a dark background, fitting the high-contrast minimalist technical platform style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKc4X56iKUPG6-C6-Nh490l8Rrw0s7W_x5hjRATWrpHUQI0L76EctKogjoSWon-v3VHqTc5_0fwmVuUFDIIiCZ81vlyXOe5ESWnCnhYGCKgV5NitULesROsfBte0D8y0_8xVWU3fI3NOCalHo9i54qUDmz1nxFX838VpdYiBfSZTBPwspLPQUGoLof7lq0K2UbSNbbpHOpKDwAnP7ygXhD_CpzARHDw8FGVdXvF2FS0-sqK8VwgpCMR5dZuDWjounHumVcdDp7iDM"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[220px] border-r border-[#2A2A2F] bg-[#141416] text-[#FF6B2B] font-body-md text-sm tracking-tight font-medium flex flex-col py-4 z-50">
+<div class="px-md mb-lg">
+<span class="text-xl font-black tracking-tighter text-[#FF6B2B] uppercase font-display-lg text-display-lg">Forge</span>
+</div>
+<div class="px-4 mb-md">
+<button class="w-full bg-primary text-on-primary-container font-body-sm text-body-sm font-medium py-sm px-md rounded hover:bg-surface-tint transition-all duration-150 ease-out flex items-center justify-center space-x-xs">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>New Analysis</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto mt-sm">
+<ul class="space-y-xs">
+<li><a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] px-4 py-2 transition-colors hover:bg-[#1C1C1F] transition-all duration-150 ease-out" href="#"><span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span><span>Overview</span></a></li>
+<li><a class="flex items-center space-x-md text-[#F2F2F2] border-l-2 border-[#FF6B2B] bg-[#1C1C1F] px-4 py-2 transition-colors hover:bg-[#1C1C1F] hover:text-[#F2F2F2] transition-all duration-150 ease-out" href="#"><span class="material-symbols-outlined text-[20px] text-primary" data-icon="psychology">psychology</span><span>Intelligence</span></a></li>
+<li><a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] px-4 py-2 transition-colors hover:bg-[#1C1C1F] transition-all duration-150 ease-out" href="#"><span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span><span>Consumers</span></a></li>
+<li><a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] px-4 py-2 transition-colors hover:bg-[#1C1C1F] transition-all duration-150 ease-out" href="#"><span class="material-symbols-outlined text-[20px]" data-icon="lightbulb">lightbulb</span><span>Innovation</span></a></li>
+<li><a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] px-4 py-2 transition-colors hover:bg-[#1C1C1F] transition-all duration-150 ease-out" href="#"><span class="material-symbols-outlined text-[20px]" data-icon="insights">insights</span><span>Analytics</span></a></li>
+<li><a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] px-4 py-2 transition-colors hover:bg-[#1C1C1F] transition-all duration-150 ease-out" href="#"><span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span><span>Settings</span></a></li>
+</ul>
+</div>
+<div class="mt-auto border-t border-outline-variant pt-sm">
+<ul class="space-y-xs">
+<li><a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] px-4 py-2 transition-colors hover:bg-[#1C1C1F] transition-all duration-150 ease-out" href="#"><span class="material-symbols-outlined text-[20px]" data-icon="help">help</span><span>Support</span></a></li>
+<li><a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] px-4 py-2 transition-colors hover:bg-[#1C1C1F] transition-all duration-150 ease-out" href="#"><span class="material-symbols-outlined text-[20px]" data-icon="person">person</span><span>Account</span></a></li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-[220px] mt-[48px] p-md h-[calc(100vh-48px)] flex flex-col space-y-md">
+<!-- Header / Breadcrumb -->
+<div class="flex items-center justify-between text-[#888896] font-label-caps text-label-caps uppercase">
+<div class="flex items-center space-x-sm">
+<span>Intelligence</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary">Competitor Lens</span>
+</div>
+<div class="flex items-center space-x-md">
+<span class="flex items-center space-x-xs"><span class="w-xs h-xs bg-[#22C55E] rounded-full"></span><span>System Optimal</span></span>
+<span class="font-data-sm text-data-sm">UTC 14:02:44</span>
+</div>
+</div>
+<div class="flex flex-1 space-x-md min-h-0">
+<!-- Left Competitor Sidebar (List) -->
+<aside class="w-[300px] flex-shrink-0 flex flex-col border border-outline-variant bg-surface rounded-lg overflow-hidden">
+<div class="p-sm border-b border-outline-variant bg-surface-variant flex items-center">
+<span class="material-symbols-outlined text-[#888896] mr-sm text-[18px]">search</span>
+<input class="bg-transparent border-none text-on-surface font-data-sm text-data-sm w-full focus:ring-0 placeholder-[#888896] p-0 h-[24px]" placeholder="Filter entities..." type="text"/>
+</div>
+<div class="flex-1 overflow-y-auto p-xs space-y-xs">
+<!-- Active Card -->
+<div class="p-sm bg-surface-variant border border-primary rounded cursor-pointer group hover:bg-[#1C1C1F] transition-colors">
+<div class="flex items-center justify-between mb-sm">
+<div class="flex items-center space-x-sm">
+<div class="w-[24px] h-[24px] bg-[#0D0D0F] border border-outline-variant flex items-center justify-center font-display-sm text-display-sm text-[#888896]">O</div>
+<span class="font-body-md text-body-md font-medium text-on-surface">OmniCorp</span>
+</div>
+<span class="font-data-sm text-data-sm text-primary">ACT: 84.2</span>
+</div>
+<div class="flex justify-between items-end font-data-sm text-data-sm text-[#888896]">
+<span>CHG: T-2H</span>
+<span class="w-[40px] h-[12px] bg-[#0D0D0F] flex items-end justify-end space-x-[1px] opacity-70">
+<span class="w-[6px] h-[40%] bg-outline-variant"></span>
+<span class="w-[6px] h-[70%] bg-outline-variant"></span>
+<span class="w-[6px] h-[60%] bg-outline-variant"></span>
+<span class="w-[6px] h-[90%] bg-primary"></span>
+<span class="w-[6px] h-[80%] bg-primary"></span>
+</span>
+</div>
+</div>
+<!-- Inactive Card 1 -->
+<div class="p-sm bg-surface border border-transparent hover:border-outline-variant rounded cursor-pointer group hover:bg-[#1C1C1F] transition-colors">
+<div class="flex items-center justify-between mb-sm">
+<div class="flex items-center space-x-sm">
+<div class="w-[24px] h-[24px] bg-[#0D0D0F] border border-outline-variant flex items-center justify-center font-display-sm text-display-sm text-[#888896]">V</div>
+<span class="font-body-md text-body-md font-medium text-[#888896] group-hover:text-on-surface">Vanguard FMCG</span>
+</div>
+<span class="font-data-sm text-data-sm text-[#888896]">ACT: 61.0</span>
+</div>
+<div class="flex justify-between items-end font-data-sm text-data-sm text-[#888896]">
+<span>CHG: T-1D</span>
+<span class="w-[40px] h-[12px] bg-[#0D0D0F] flex items-end justify-end space-x-[1px] opacity-40">
+<span class="w-[6px] h-[80%] bg-outline-variant"></span>
+<span class="w-[6px] h-[50%] bg-outline-variant"></span>
+<span class="w-[6px] h-[30%] bg-outline-variant"></span>
+<span class="w-[6px] h-[40%] bg-outline-variant"></span>
+<span class="w-[6px] h-[20%] bg-outline-variant"></span>
+</span>
+</div>
+</div>
+<!-- Inactive Card 2 -->
+<div class="p-sm bg-surface border border-transparent hover:border-outline-variant rounded cursor-pointer group hover:bg-[#1C1C1F] transition-colors">
+<div class="flex items-center justify-between mb-sm">
+<div class="flex items-center space-x-sm">
+<div class="w-[24px] h-[24px] bg-[#0D0D0F] border border-outline-variant flex items-center justify-center font-display-sm text-display-sm text-[#888896]">S</div>
+<span class="font-body-md text-body-md font-medium text-[#888896] group-hover:text-on-surface">Synergy Brands</span>
+</div>
+<span class="font-data-sm text-data-sm text-[#888896]">ACT: 42.5</span>
+</div>
+<div class="flex justify-between items-end font-data-sm text-data-sm text-[#888896]">
+<span>CHG: T-3D</span>
+<span class="w-[40px] h-[12px] bg-[#0D0D0F] flex items-end justify-end space-x-[1px] opacity-40">
+<span class="w-[6px] h-[20%] bg-outline-variant"></span>
+<span class="w-[6px] h-[30%] bg-outline-variant"></span>
+<span class="w-[6px] h-[20%] bg-outline-variant"></span>
+<span class="w-[6px] h-[40%] bg-outline-variant"></span>
+<span class="w-[6px] h-[30%] bg-outline-variant"></span>
+</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Right Competitor Profile Area -->
+<section class="flex-1 flex flex-col space-y-md min-w-0 overflow-y-auto custom-scrollbar pr-xs">
+<!-- Profile Header -->
+<div class="bg-surface border border-outline-variant rounded-lg p-md flex items-start justify-between">
+<div class="flex items-start space-x-lg">
+<div class="w-[64px] h-[64px] bg-[#0D0D0F] border border-outline-variant rounded flex items-center justify-center font-display-lg text-display-lg text-[#888896]">
+                            O
+                         </div>
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-xs">OmniCorp</h1>
+<div class="flex items-center space-x-sm text-[#888896] font-data-sm text-data-sm uppercase tracking-widest">
+<span>ID: OMN-492-X</span>
+<span>|</span>
+<span>Tier 1 Competitor</span>
+<span>|</span>
+<span class="text-[#22C55E] flex items-center"><span class="material-symbols-outlined text-[14px] mr-[2px]">trending_up</span> Trajectory Active</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-label-caps text-label-caps text-[#888896] mb-xs uppercase">Activity Score</div>
+<div class="font-data-lg text-[32px] leading-none text-primary font-bold">84.2</div>
+<div class="font-data-sm text-data-sm text-[#888896] mt-xs">Percentile: 92nd</div>
+</div>
+</div>
+<!-- Bento Grid Layout for Data -->
+<div class="grid grid-cols-12 gap-md auto-rows-min">
+<!-- Recent Moves Timeline (Col 4) -->
+<div class="col-span-12 xl:col-span-4 bg-surface border border-outline-variant rounded-lg p-md h-[400px] flex flex-col">
+<div class="flex items-center justify-between mb-md border-b border-outline-variant pb-xs">
+<h2 class="font-label-caps text-label-caps text-[#888896] uppercase">Recent Moves</h2>
+<span class="material-symbols-outlined text-[#888896] text-[16px]">history</span>
+</div>
+<div class="flex-1 overflow-y-auto space-y-md pr-xs">
+<!-- Event 1 -->
+<div class="relative pl-md border-l border-outline-variant">
+<div class="absolute left-[-4px] top-xs w-[7px] h-[7px] rounded-full bg-[#EF4444]"></div>
+<div class="font-data-sm text-data-sm text-[#888896] mb-xs">T-2H | Web Scrape</div>
+<div class="font-body-sm text-body-sm text-on-surface mb-xs">Price reduction detected on flagship SKU (500ml).</div>
+<div class="inline-block px-sm py-[2px] border border-[#EF4444] text-[#EF4444] font-data-sm text-[9px] rounded uppercase">Impact: High</div>
+</div>
+<!-- Event 2 -->
+<div class="relative pl-md border-l border-outline-variant">
+<div class="absolute left-[-4px] top-xs w-[7px] h-[7px] rounded-full bg-primary"></div>
+<div class="font-data-sm text-data-sm text-[#888896] mb-xs">T-1D | Retail API</div>
+<div class="font-body-sm text-body-sm text-on-surface mb-xs">New promotional campaign activated in Modern Trade.</div>
+<div class="inline-block px-sm py-[2px] border border-primary text-primary font-data-sm text-[9px] rounded uppercase">Impact: Med</div>
+</div>
+<!-- Event 3 -->
+<div class="relative pl-md border-l border-outline-variant">
+<div class="absolute left-[-4px] top-xs w-[7px] h-[7px] rounded-full bg-[#888896]"></div>
+<div class="font-data-sm text-data-sm text-[#888896] mb-xs">T-3D | SEC Filing</div>
+<div class="font-body-sm text-body-sm text-on-surface mb-xs">Minor pack size reduction (Shrinkflation) noted on secondary line.</div>
+<div class="inline-block px-sm py-[2px] border border-outline-variant text-[#888896] font-data-sm text-[9px] rounded uppercase">Impact: Low</div>
+</div>
+<!-- Event 4 -->
+<div class="relative pl-md border-l border-outline-variant">
+<div class="absolute left-[-4px] top-xs w-[7px] h-[7px] rounded-full bg-primary"></div>
+<div class="font-data-sm text-data-sm text-[#888896] mb-xs">T-5D | Social Listen</div>
+<div class="font-body-sm text-body-sm text-on-surface mb-xs">Influencer activation spike detected in APAC region.</div>
+<div class="inline-block px-sm py-[2px] border border-primary text-primary font-data-sm text-[9px] rounded uppercase">Impact: Med</div>
+</div>
+</div>
+</div>
+<!-- Pricing Tracker Chart (Col 8) -->
+<div class="col-span-12 xl:col-span-8 bg-surface border border-outline-variant rounded-lg p-md h-[400px] flex flex-col relative overflow-hidden">
+<div class="flex items-center justify-between mb-md border-b border-outline-variant pb-xs relative z-10">
+<h2 class="font-label-caps text-label-caps text-[#888896] uppercase">Pricing Tracker (USD)</h2>
+<div class="flex items-center space-x-sm font-data-sm text-data-sm text-[#888896]">
+<span class="flex items-center space-x-xs"><span class="w-[8px] h-[2px] bg-primary"></span><span>OmniCorp SKU A</span></span>
+<span class="flex items-center space-x-xs"><span class="w-[8px] h-[2px] bg-[#71d2ff]"></span><span>OmniCorp SKU B</span></span>
+<span class="flex items-center space-x-xs"><span class="w-[8px] h-[2px] bg-[#888896] border-b border-dashed border-[#888896]"></span><span>Our Brand (Bench)</span></span>
+</div>
+</div>
+<!-- Simulated Chart Area using CSS Gradients/Borders -->
+<div class="flex-1 relative flex items-end border-l border-b border-outline-variant pb-md pl-xs pt-sm z-10">
+<!-- Y-axis labels -->
+<div class="absolute left-[-28px] top-0 h-full flex flex-col justify-between font-data-sm text-[10px] text-[#888896] py-md">
+<span>4.50</span>
+<span>4.00</span>
+<span>3.50</span>
+<span>3.00</span>
+</div>
+<!-- Grid lines horizontal -->
+<div class="absolute left-0 top-[20%] w-full border-t border-[#2A2A2F] opacity-50 z-0"></div>
+<div class="absolute left-0 top-[50%] w-full border-t border-[#2A2A2F] opacity-50 z-0"></div>
+<div class="absolute left-0 top-[80%] w-full border-t border-[#2A2A2F] opacity-50 z-0"></div>
+<!-- Lines (Simulated with SVG for precision in a real app, using absolute positioned divs here for approximation of technical style) -->
+<div class="absolute left-0 bottom-[50%] w-full border-t-2 border-dashed border-[#888896] opacity-60 z-10" style="bottom: 50%;"></div>
+<svg class="absolute left-0 bottom-0 w-full h-full z-20" preserveaspectratio="none" viewbox="0 0 100 100">
+<polyline fill="none" points="0,30 20,30 25,45 50,45 55,35 80,35 85,60 100,60" stroke="#FF6B2B" stroke-width="0.5"></polyline>
+<polyline fill="none" points="0,70 30,70 35,65 60,65 65,75 90,75 100,75" stroke="#71d2ff" stroke-width="0.5"></polyline>
+</svg>
+<!-- X-axis labels -->
+<div class="absolute bottom-[-20px] left-0 w-full flex justify-between font-data-sm text-[10px] text-[#888896] px-sm">
+<span>Q1</span>
+<span>Q2</span>
+<span>Q3</span>
+<span>NOW</span>
+</div>
+</div>
+</div>
+<!-- White Space Detector Table (Col 12) -->
+<div class="col-span-12 bg-surface border border-outline-variant rounded-lg flex flex-col overflow-hidden">
+<div class="p-md border-b border-outline-variant flex items-center justify-between bg-surface-variant">
+<div>
+<h2 class="font-label-caps text-label-caps text-on-surface uppercase">White Space Detector</h2>
+<p class="font-body-sm text-body-sm text-[#888896] mt-[2px]">Algorithmic identification of market gaps against OmniCorp.</p>
+</div>
+<button class="font-data-sm text-data-sm border border-outline-variant px-sm py-[2px] rounded text-[#888896] hover:text-on-surface hover:border-[#888896]">EXPORT .CSV</button>
+</div>
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="font-label-caps text-[10px] text-[#888896] border-b border-outline-variant bg-[#0D0D0F]">
+<th class="py-sm px-md font-medium uppercase tracking-widest w-[30%]">Category</th>
+<th class="py-sm px-md font-medium uppercase tracking-widest text-right">Market Size (M)</th>
+<th class="py-sm px-md font-medium uppercase tracking-widest text-right">Comp Density</th>
+<th class="py-sm px-md font-medium uppercase tracking-widest text-right">Opp Score</th>
+</tr>
+</thead>
+<tbody class="font-data-sm text-data-sm">
+<tr class="border-b border-outline-variant hover:bg-[#1C1C1F] transition-colors">
+<td class="py-sm px-md font-body-sm text-on-surface">Premium Hydration</td>
+<td class="py-sm px-md text-right text-[#888896]">$450.2</td>
+<td class="py-sm px-md text-right text-[#888896]">High</td>
+<td class="py-sm px-md text-right text-on-surface">42</td>
+</tr>
+<!-- Highlighted Row -->
+<tr class="border-b border-outline-variant bg-[#2A170F] hover:bg-[#381D12] transition-colors relative">
+<td class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary"></td>
+<td class="py-sm px-md font-body-sm text-primary font-medium">Functional Snacks</td>
+<td class="py-sm px-md text-right text-[#888896]">$120.5</td>
+<td class="py-sm px-md text-right text-[#888896]">Low</td>
+<td class="py-sm px-md text-right text-primary font-bold">88</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-[#1C1C1F] transition-colors">
+<td class="py-sm px-md font-body-sm text-on-surface">Plant-based Dairy</td>
+<td class="py-sm px-md text-right text-[#888896]">$310.8</td>
+<td class="py-sm px-md text-right text-[#888896]">Med</td>
+<td class="py-sm px-md text-right text-on-surface">65</td>
+</tr>
+<!-- Highlighted Row -->
+<tr class="hover:bg-[#381D12] bg-[#2A170F] transition-colors relative">
+<td class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary"></td>
+<td class="py-sm px-md font-body-sm text-primary font-medium">Sustainable Pkg Sub-line</td>
+<td class="py-sm px-md text-right text-[#888896]">$85.0</td>
+<td class="py-sm px-md text-right text-[#888896]">Low</td>
+<td class="py-sm px-md text-right text-primary font-bold">94</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,31 @@
+pincode,state,tier,urban_rural,district
+110001,Delhi,1,urban,Central Delhi
+110002,Delhi,1,urban,North Delhi
+110003,Delhi,1,urban,South Delhi
+400001,Maharashtra,1,urban,Mumbai City
+400002,Maharashtra,1,urban,Mumbai Suburban
+560001,Karnataka,1,urban,Bangalore Urban
+600001,Tamil Nadu,1,urban,Chennai
+700001,West Bengal,1,urban,Kolkata
+500001,Telangana,1,urban,Hyderabad
+380001,Gujarat,1,urban,Ahmedabad
+302001,Rajasthan,2,urban,Jaipur
+226001,Uttar Pradesh,2,urban,Lucknow
+452001,Madhya Pradesh,2,urban,Indore
+411001,Maharashtra,2,urban,Pune
+440001,Maharashtra,2,urban,Nagpur
+160001,Punjab,2,urban,Chandigarh
+800001,Bihar,2,urban,Patna
+751001,Odisha,2,urban,Khordha
+682001,Kerala,2,urban,Ernakulam
+530001,Andhra Pradesh,2,urban,Visakhapatnam
+431001,Maharashtra,3,urban,Aurangabad
+473001,Madhya Pradesh,3,rural,Guna
+470001,Madhya Pradesh,3,urban,Sagar
+444001,Maharashtra,3,urban,Akola
+505001,Telangana,3,rural,Karimnagar
+533001,Andhra Pradesh,3,urban,East Godavari
+835101,Jharkhand,3,rural,Ranchi
+825301,Jharkhand,3,rural,Hazaribagh
+741101,West Bengal,3,rural,Nadia
+743101,West Bengal,3,rural,North 24 Parganas

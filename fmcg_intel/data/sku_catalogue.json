@@ -1,0 +1,28 @@
+{
+  "skus": [
+    {
+      "sku_id": "SKU001",
+      "name": "Premium Detergent 1L",
+      "category": "Home Care",
+      "brand": "CleanMax",
+      "base_price": 5.00,
+      "cost": 2.50
+    },
+    {
+      "sku_id": "SKU002",
+      "name": "Organic Granola 500g",
+      "category": "Food & Beverage",
+      "brand": "NatureBite",
+      "base_price": 6.00,
+      "cost": 3.20
+    },
+    {
+      "sku_id": "SKU003",
+      "name": "Herbal Shampoo 250ml",
+      "category": "Personal Care",
+      "brand": "HerbGlow",
+      "base_price": 4.00,
+      "cost": 1.80
+    }
+  ]
+}

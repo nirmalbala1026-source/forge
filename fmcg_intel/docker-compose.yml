@@ -1,0 +1,14 @@
+services:
+  fmcg_intel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fmcg-intel-backend:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - /data:/data
+      - /models:/models
+    environment:
+      LD_LIBRARY_PATH: /usr/local/lib
+    restart: unless-stopped

@@ -1,0 +1,10 @@
+{
+  "api_port": 8080,
+  "api_key": "dev-key-forge-2024",
+  "db_path": "./data/forge.db",
+  "model_dir": "./models",
+  "data_dir": "./data",
+  "festival_calendar_path": "./data/festival_calendar.json",
+  "tier_mapping_path": "./data/tier_mapping.csv",
+  "log_level": "info"
+}

@@ -1,0 +1,30 @@
+{
+    "reviews": [
+        {
+            "review_id": "REV-006",
+            "product_id": "SKU001",
+            "rating": 1.0,
+            "text": "Terrible! The packaging was broken and the product leaked everywhere.",
+            "language": "en",
+            "source": "amazon",
+            "timestamp": "2025-03-18T12:00:00Z"
+        },
+        {
+            "review_id": "REV-007",
+            "product_id": "SKU003",
+            "rating": 4.5,
+            "text": "\u098f\u0987 \u09b6\u09cd\u09af\u09be\u09ae\u09cd\u09aa\u09c1 \u0996\u09c1\u09ac \u09ad\u09be\u09b2\u09cb\u0964 \u0986\u09ae\u09be\u09b0 \u099a\u09c1\u09b2 \u09ae\u09b8\u09c3\u09a3 \u09b9\u09af\u09bc\u09c7\u099b\u09c7\u0964",
+            "language": "bn",
+            "source": "flipkart",
+            "timestamp": "2025-03-18T15:30:00Z"
+        },
+        {
+            "review_id": "REV-INVALID",
+            "product_id": "SKU001",
+            "rating": 7.0,
+            "text": "This should be skipped — rating out of range.",
+            "source": "amazon",
+            "timestamp": "2025-03-19T10:00:00Z"
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+[
+    {"state": "Andhra Pradesh",    "primary_language": "Telugu",    "secondary_languages": ["Urdu", "Hindi"]},
+    {"state": "Assam",             "primary_language": "Assamese",  "secondary_languages": ["Bengali", "Hindi"]},
+    {"state": "Bihar",             "primary_language": "Hindi",     "secondary_languages": ["Urdu", "Maithili"]},
+    {"state": "Delhi",             "primary_language": "Hindi",     "secondary_languages": ["Punjabi", "Urdu", "English"]},
+    {"state": "Gujarat",           "primary_language": "Gujarati",  "secondary_languages": ["Hindi"]},
+    {"state": "Haryana",           "primary_language": "Hindi",     "secondary_languages": ["Punjabi"]},
+    {"state": "Karnataka",         "primary_language": "Kannada",   "secondary_languages": ["Urdu", "Telugu", "Tamil"]},
+    {"state": "Kerala",            "primary_language": "Malayalam", "secondary_languages": ["Tamil", "English"]},
+    {"state": "Madhya Pradesh",    "primary_language": "Hindi",     "secondary_languages": ["Urdu"]},
+    {"state": "Maharashtra",       "primary_language": "Marathi",   "secondary_languages": ["Hindi", "Urdu", "Gujarati"]},
+    {"state": "Odisha",            "primary_language": "Odia",      "secondary_languages": ["Hindi"]},
+    {"state": "Punjab",            "primary_language": "Punjabi",   "secondary_languages": ["Hindi"]},
+    {"state": "Rajasthan",         "primary_language": "Hindi",     "secondary_languages": ["Urdu", "Punjabi"]},
+    {"state": "Tamil Nadu",        "primary_language": "Tamil",     "secondary_languages": ["English", "Telugu"]},
+    {"state": "Telangana",         "primary_language": "Telugu",    "secondary_languages": ["Urdu", "Hindi"]},
+    {"state": "Uttar Pradesh",     "primary_language": "Hindi",     "secondary_languages": ["Urdu"]},
+    {"state": "West Bengal",       "primary_language": "Bengali",   "secondary_languages": ["Hindi", "Urdu"]},
+    {"state": "Jharkhand",         "primary_language": "Hindi",     "secondary_languages": ["Santali", "Bengali"]}
+]

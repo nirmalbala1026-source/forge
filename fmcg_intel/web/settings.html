@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Forge AI - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#ffb59a",
+        "on-primary": "#5b1b00",
+        "primary-container": "#ff6b2b",
+        "surface": "#1d100c",
+        "on-surface": "#f7ddd4",
+        "surface-container": "#2a1c17",
+        "secondary": "#4fdbc8",
+        "tertiary": "#71d2ff",
+        "error": "#ffb4ab",
+      }
+    }
+  }
+}
+</script>
+<style>
+body { font-family: 'Inter', sans-serif; background: #1d100c; }
+</style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 h-[48px] bg-[#141416] border-b border-[#2A2A2F] flex items-center justify-between px-md z-50">
+<div class="flex items-center space-x-md">
+<span class="font-label-caps text-on-surface-variant flex-shrink-0">SETTINGS</span>
+</div>
+<div class="flex items-center space-x-md text-[#888896]">
+<div class="flex items-center space-x-xs mr-sm px-2 py-1 rounded bg-surface-container-high border border-[#2A2A2F]">
+<div id="api-status-dot" class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+<span id="api-status" class="font-data-sm text-error text-xs">Connecting...</span>
+<button id="refresh-data" class="hover:text-primary-container transition-colors ml-xs" title="Refresh Data"><span class="material-symbols-outlined text-[16px]">refresh</span></button>
+</div>
+<button class="hover:text-primary-container transition-colors" onclick="showGridMenu()" title="Apps"><span class="material-symbols-outlined">grid_view</span></button>
+<button class="hover:text-primary-container transition-colors" onclick="showNotifications()" title="Notifications"><span class="material-symbols-outlined">notifications</span></button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-[#2A2A2F] overflow-hidden ml-sm cursor-pointer" onclick="showAccountMenu()">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc9sKPOBoJj9raabCRjyhwRYm-Oi966W7Y4JUlWR6H5dVnSXckXzLGEGwxViklfDrVz7uo1jEsgqy7cdX42G5vcnbkOU1zCWbQaCaXG_pxQ0wb0nJk_4IYB1mIAr3A3Rf4_gYqPlArzPzjQJTuP0Qq3EDqEUtiOvLEQJHq2mrlR9lbyDHw48zKVZ8Crg8d0sop-k-TkJVh8MW9BZj1-1Q9eg21jPwalOFf88QRlsUOgLUcJm3s7xGFW6_pJBdytxULhsNdqoHEJRs"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[220px] border-r border-[#2A2A2F] bg-[#141416] flex flex-col py-4 z-50">
+<div class="px-md mb-xl flex items-center space-x-sm">
+<a href="index.html" class="text-xl font-black tracking-tighter text-[#FF6B2B] uppercase hover:opacity-80 transition-opacity">Forge</a>
+</div>
+<div class="px-md mb-lg">
+<button class="w-full bg-[#FF6B2B] text-[#0D0D0F] font-body-sm font-medium py-2 px-4 rounded hover:bg-primary transition-colors duration-150 ease-out flex items-center justify-center space-x-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Analysis</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="space-y-xs">
+<li><a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="index.html"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a></li>
+<li><a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="ai-copilot.html"><span class="material-symbols-outlined">psychology</span><span>Intelligence</span></a></li>
+<li><a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="consumer-segments.html"><span class="material-symbols-outlined">groups</span><span>Consumers</span></a></li>
+<li><a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="festival-intel.html"><span class="material-symbols-outlined">lightbulb</span><span>Innovation</span></a></li>
+<li><a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="trend-radar.html"><span class="material-symbols-outlined">insights</span><span>Analytics</span></a></li>
+<li class="border-t border-[#2A2A2F] pt-xs mt-xs"><span class="px-4 py-1 text-[10px] font-label-caps text-[#888896] uppercase tracking-wider">Tools</span></li>
+<li><a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="competitor-lens.html"><span class="material-symbols-outlined">visibility</span><span>Competitor Lens</span></a></li>
+<li><a class="flex items-center space-x-md text-[#F2F2F2] border-l-2 border-[#FF6B2B] bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="settings.html"><span class="material-symbols-outlined">settings</span><span>Settings</span></a></li>
+</ul>
+</div>
+<div class="mt-auto border-t border-[#2A2A2F] pt-sm">
+<ul class="space-y-xs">
+<li><a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="#" onclick="showSupportModal(); return false;"><span class="material-symbols-outlined">help</span><span>Support</span></a></li>
+<li><a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="#" onclick="showAccountModal(); return false;"><span class="material-symbols-outlined">person</span><span>Account</span></a></li>
+</ul>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="ml-[220px] mt-[48px] p-gutter min-h-[calc(100vh-48px)]">
+<div class="max-w-4xl mx-auto">
+<h1 class="text-2xl font-bold text-on-surface mb-6">System Settings</h1>
+
+<!-- API Configuration -->
+<div class="bg-[#141416] border border-[#2A2A2F] rounded-lg p-6 mb-6">
+<h2 class="text-lg font-semibold text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">api</span>
+API Configuration
+</h2>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-sm text-[#888896] mb-2">API Base URL</label>
+<input type="text" id="api-url" value="http://localhost:8080" class="w-full bg-surface border border-[#2A2A2F] rounded px-3 py-2 text-on-surface focus:border-primary focus:outline-none"/>
+</div>
+<div>
+<label class="block text-sm text-[#888896] mb-2">Refresh Interval (seconds)</label>
+<input type="number" id="refresh-interval" value="30" class="w-full bg-surface border border-[#2A2A2F] rounded px-3 py-2 text-on-surface focus:border-primary focus:outline-none"/>
+</div>
+</div>
+<div class="mt-4 flex gap-2">
+<button onclick="testApiConnection()" class="px-4 py-2 bg-primary-container text-on-primary rounded hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">sync</span>Test Connection
+</button>
+<button onclick="saveApiSettings()" class="px-4 py-2 bg-secondary text-on-secondary-container rounded hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">save</span>Save Settings
+</button>
+</div>
+<div id="api-test-result" class="mt-3 text-sm"></div>
+</div>
+
+<!-- Display Settings -->
+<div class="bg-[#141416] border border-[#2A2A2F] rounded-lg p-6 mb-6">
+<h2 class="text-lg font-semibold text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">palette</span>
+Display Settings
+</h2>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-on-surface">Dark Mode</p>
+<p class="text-sm text-[#888896]">Always use dark theme</p>
+</div>
+<button id="dark-mode-toggle" class="w-12 h-6 bg-primary-container rounded-full relative transition-colors" onclick="toggleDarkMode()">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full transition-transform"></div>
+</button>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="text-on-surface">Auto-refresh Dashboard</p>
+<p class="text-sm text-[#888896]">Automatically refresh data every 30 seconds</p>
+</div>
+<button id="auto-refresh-toggle" class="w-12 h-6 bg-primary-container rounded-full relative transition-colors" onclick="toggleAutoRefresh()">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full transition-transform"></div>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Data Settings -->
+<div class="bg-[#141416] border border-[#2A2A2F] rounded-lg p-6 mb-6">
+<h2 class="text-lg font-semibold text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">database</span>
+Data Settings
+</h2>
+<div class="space-y-4">
+<div>
+<label class="block text-sm text-[#888896] mb-2">Forecast Horizon (days)</label>
+<input type="number" id="forecast-horizon" value="14" min="1" max="90" class="w-full bg-surface border border-[#2A2A2F] rounded px-3 py-2 text-on-surface focus:border-primary focus:outline-none"/>
+</div>
+<div>
+<label class="block text-sm text-[#888896] mb-2">Anomaly Threshold (Z-score)</label>
+<input type="range" id="anomaly-threshold" value="2.5" min="1" max="5" step="0.1" class="w-full accent-primary-container"/>
+<p class="text-sm text-[#888896] mt-1">Current: <span id="threshold-value">2.5</span></p>
+</div>
+</div>
+</div>
+
+<!-- Cache Management -->
+<div class="bg-[#141416] border border-[#2A2A2F] rounded-lg p-6">
+<h2 class="text-lg font-semibold text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">storage</span>
+Cache & Storage
+</h2>
+<div class="flex gap-4">
+<button onclick="clearCache()" class="px-4 py-2 bg-[#2A2A2F] text-on-surface border border-[#3A3A3F] rounded hover:bg-[#3A3A3F] transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">delete</span>Clear Cache
+</button>
+<button onclick="reloadConfig()" class="px-4 py-2 bg-[#2A2A2F] text-on-surface border border-[#3A3A3F] rounded hover:bg-[#3A3A3F] transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">refresh</span>Reload Config
+</button>
+</div>
+<div id="cache-result" class="mt-3 text-sm"></div>
+</div>
+</div>
+</main>
+
+<!-- Support Modal -->
+<div id="support-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+<div class="bg-[#141416] border border-[#2A2A2F] rounded-lg p-6 w-full max-w-md mx-4">
+<h2 class="text-xl font-bold text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">help</span>
+Support
+</h2>
+<div class="space-y-4">
+<div class="p-4 bg-surface rounded border border-[#2A2A2F]">
+<p class="text-sm text-[#888896] mb-2">Documentation</p>
+<a href="#" class="text-primary hover:underline">View API Documentation</a>
+</div>
+<div class="p-4 bg-surface rounded border border-[#2A2A2F]">
+<p class="text-sm text-[#888896] mb-2">Contact</p>
+<p class="text-on-surface">support@forgeai.com</p>
+</div>
+<div class="p-4 bg-surface rounded border border-[#2A2A2F]">
+<p class="text-sm text-[#888896] mb-2">Version</p>
+<p class="text-on-surface">Forge AI v1.0.0</p>
+</div>
+</div>
+<button onclick="closeSupportModal()" class="mt-6 w-full py-2 bg-primary-container text-on-primary rounded hover:opacity-90 transition-opacity">Close</button>
+</div>
+</div>
+
+<!-- Account Modal -->
+<div id="account-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+<div class="bg-[#141416] border border-[#2A2A2F] rounded-lg p-6 w-full max-w-md mx-4">
+<h2 class="text-xl font-bold text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person</span>
+Account
+</h2>
+<div class="flex items-center gap-4 mb-6">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border border-[#2A2A2F] overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc9sKPOBoJj9raabCRjyhwRYm-Oi966W7Y4JUlWR6H5dVnSXckXzLGEGwxViklfDrVz7uo1jEsgqy7cdX42G5vcnbkOU1zCWbQaCaXG_pxQ0wb0nJk_4IYB1mIAr3A3Rf4_gYqPlArzPzjQJTuP0Qq3EDqEUtiOvLEQJHq2mrlR9lbyDHw48zKVZ8Crg8d0sop-k-TkJVh8MW9BZj1-1Q9eg21jPwalOFf88QRlsUOgLUcJm3s7xGFW6_pJBdytxULhsNdqoHEJRs"/>
+</div>
+<div>
+<p class="text-on-surface font-medium">Admin User</p>
+<p class="text-sm text-[#888896]">admin@forgeai.com</p>
+</div>
+</div>
+<div class="space-y-2">
+<button class="w-full py-2 px-4 bg-[#2A2A2F] text-on-surface rounded hover:bg-[#3A3A3F] transition-colors text-left flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">edit</span>Edit Profile
+</button>
+<button class="w-full py-2 px-4 bg-[#2A2A2F] text-on-surface rounded hover:bg-[#3A3A3F] transition-colors text-left flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">key</span>Change Password
+</button>
+<button class="w-full py-2 px-4 bg-[#2A2A2F] text-on-surface rounded hover:bg-[#3A3A3F] transition-colors text-left flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">logout</span>Logout
+</button>
+</div>
+<button onclick="closeAccountModal()" class="mt-6 w-full py-2 bg-primary-container text-on-primary rounded hover:opacity-90 transition-opacity">Close</button>
+</div>
+</div>
+
+<!-- Notifications Panel -->
+<div id="notifications-panel" class="fixed top-[48px] right-4 w-80 bg-[#141416] border border-[#2A2A2F] rounded-lg shadow-xl z-50 hidden">
+<div class="p-4 border-b border-[#2A2A2F] flex justify-between items-center">
+<h3 class="font-semibold text-on-surface">Notifications</h3>
+<button onclick="closeNotifications()" class="text-[#888896] hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="p-4 space-y-3 max-h-96 overflow-y-auto">
+<div class="p-3 bg-surface rounded border border-[#2A2A2F]">
+<p class="text-sm text-on-surface">New forecast data available</p>
+<p class="text-xs text-[#888896]">2 minutes ago</p>
+</div>
+<div class="p-3 bg-surface rounded border border-[#2A2A2F]">
+<p class="text-sm text-on-surface">Anomaly detected in SKU-4521</p>
+<p class="text-xs text-[#888896]">15 minutes ago</p>
+</div>
+<div class="p-3 bg-surface rounded border border-[#2A2A2F]">
+<p class="text-sm text-on-surface">System backup completed</p>
+<p class="text-xs text-[#888896]">1 hour ago</p>
+</div>
+</div>
+</div>
+
+<!-- Grid Menu -->
+<div id="grid-menu" class="fixed top-[48px] right-4 w-64 bg-[#141416] border border-[#2A2A2F] rounded-lg shadow-xl z-50 hidden">
+<div class="p-4 grid grid-cols-3 gap-2">
+<a href="index.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+<span class="material-symbols-outlined text-primary mb-1">dashboard</span>
+<span class="text-xs text-on-surface">Dashboard</span>
+</a>
+<a href="ai-copilot.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+<span class="material-symbols-outlined text-primary mb-1">psychology</span>
+<span class="text-xs text-on-surface">AI Copilot</span>
+</a>
+<a href="trend-radar.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+<span class="material-symbols-outlined text-primary mb-1">insights</span>
+<span class="text-xs text-on-surface">Trends</span>
+</a>
+<a href="consumer-segments.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+<span class="material-symbols-outlined text-primary mb-1">groups</span>
+<span class="text-xs text-on-surface">Consumers</span>
+</a>
+<a href="competitor-lens.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+<span class="material-symbols-outlined text-primary mb-1">visibility</span>
+<span class="text-xs text-on-surface">Competitor</span>
+</a>
+<a href="festival-intel.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+<span class="material-symbols-outlined text-primary mb-1">lightbulb</span>
+<span class="text-xs text-on-surface">Innovation</span>
+</a>
+</div>
+</div>
+
+<script src="api-client.js"></script>
+<script>
+// Modal Functions
+function showSupportModal() {
+  document.getElementById('support-modal').classList.remove('hidden');
+}
+function closeSupportModal() {
+  document.getElementById('support-modal').classList.add('hidden');
+}
+function showAccountModal() {
+  document.getElementById('account-modal').classList.remove('hidden');
+}
+function closeAccountModal() {
+  document.getElementById('account-modal').classList.add('hidden');
+}
+function showNotifications() {
+  const panel = document.getElementById('notifications-panel');
+  panel.classList.toggle('hidden');
+  document.getElementById('grid-menu').classList.add('hidden');
+}
+function closeNotifications() {
+  document.getElementById('notifications-panel').classList.add('hidden');
+}
+function showGridMenu() {
+  const menu = document.getElementById('grid-menu');
+  menu.classList.toggle('hidden');
+  document.getElementById('notifications-panel').classList.add('hidden');
+}
+function showAccountMenu() {
+  showAccountModal();
+}
+
+// Close modals when clicking outside
+window.onclick = function(event) {
+  if (event.target.id === 'support-modal') closeSupportModal();
+  if (event.target.id === 'account-modal') closeAccountModal();
+}
+
+// Settings Functions
+async function testApiConnection() {
+  const resultEl = document.getElementById('api-test-result');
+  resultEl.innerHTML = '<span class="text-tertiary">Testing...</span>';
+  
+  try {
+    const response = await fetch('http://localhost:8080/api/health');
+    if (response.ok) {
+      resultEl.innerHTML = '<span class="text-secondary">Connected successfully!</span>';
+    } else {
+      resultEl.innerHTML = '<span class="text-error">Connection failed</span>';
+    }
+  } catch (error) {
+    resultEl.innerHTML = '<span class="text-error">Connection failed: ' + error.message + '</span>';
+  }
+}
+
+function saveApiSettings() {
+  const url = document.getElementById('api-url').value;
+  localStorage.setItem('api_base_url', url);
+  alert('Settings saved!');
+}
+
+function toggleDarkMode() {
+  const btn = document.getElementById('dark-mode-toggle');
+  const dot = btn.querySelector('div');
+  const isDark = btn.classList.contains('bg-primary-container');
+  
+  if (isDark) {
+    btn.classList.remove('bg-primary-container');
+    btn.classList.add('bg-[#2A2A2F]');
+    dot.style.transform = 'translateX(-24px)';
+  } else {
+    btn.classList.add('bg-primary-container');
+    btn.classList.remove('bg-[#2A2A2F]');
+    dot.style.transform = 'translateX(0)';
+  }
+}
+
+function toggleAutoRefresh() {
+  const btn = document.getElementById('auto-refresh-toggle');
+  const dot = btn.querySelector('div');
+  const isOn = btn.classList.contains('bg-primary-container');
+  
+  if (isOn) {
+    btn.classList.remove('bg-primary-container');
+    btn.classList.add('bg-[#2A2A2F]');
+    dot.style.transform = 'translateX(-24px)';
+    localStorage.setItem('auto_refresh', 'false');
+  } else {
+    btn.classList.add('bg-primary-container');
+    btn.classList.remove('bg-[#2A2A2F]');
+    dot.style.transform = 'translateX(0)';
+    localStorage.setItem('auto_refresh', 'true');
+  }
+}
+
+function clearCache() {
+  localStorage.clear();
+  document.getElementById('cache-result').innerHTML = '<span class="text-secondary">Cache cleared!</span>';
+  setTimeout(() => {
+    document.getElementById('cache-result').innerHTML = '';
+  }, 3000);
+}
+
+async function reloadConfig() {
+  try {
+    const response = await fetch('http://localhost:8080/api/config/reload', { method: 'POST' });
+    if (response.ok) {
+      document.getElementById('cache-result').innerHTML = '<span class="text-secondary">Config reloaded!</span>';
+    } else {
+      document.getElementById('cache-result').innerHTML = '<span class="text-error">Failed to reload config</span>';
+    }
+  } catch (error) {
+    document.getElementById('cache-result').innerHTML = '<span class="text-error">Error: ' + error.message + '</span>';
+  }
+  setTimeout(() => {
+    document.getElementById('cache-result').innerHTML = '';
+  }, 3000);
+}
+
+// Threshold slider
+document.getElementById('anomaly-threshold')?.addEventListener('input', function() {
+  document.getElementById('threshold-value').textContent = this.value;
+});
+
+// Close panels when clicking outside
+window.addEventListener('click', function(e) {
+  if (!e.target.closest('#notifications-panel') && !e.target.closest('[onclick="showNotifications()"]')) {
+    document.getElementById('notifications-panel').classList.add('hidden');
+  }
+  if (!e.target.closest('#grid-menu') && !e.target.closest('[onclick="showGridMenu()"]')) {
+    document.getElementById('grid-menu').classList.add('hidden');
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Forge AI - Journey Trails</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#71d2ff",
+                        "on-primary": "#5b1b00",
+                        "tertiary-fixed": "#c0e8ff",
+                        "primary-container": "#ff6b2b",
+                        "on-secondary-fixed": "#00201c",
+                        "inverse-on-surface": "#3c2d27",
+                        "on-tertiary-fixed": "#001e2b",
+                        "secondary": "#4fdbc8",
+                        "on-surface": "#f7ddd4",
+                        "on-secondary-fixed-variant": "#005048",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "on-secondary": "#003731",
+                        "surface": "#1d100c",
+                        "on-primary-fixed": "#380d00",
+                        "surface-variant": "#41312c",
+                        "secondary-fixed": "#71f8e4",
+                        "surface-container-high": "#352721",
+                        "surface-container-highest": "#41312c",
+                        "on-primary-fixed-variant": "#802a00",
+                        "on-primary-container": "#5c1c00",
+                        "inverse-primary": "#a83900",
+                        "secondary-container": "#04b4a2",
+                        "background": "#1d100c",
+                        "tertiary-container": "#00a5d7",
+                        "primary-fixed": "#ffdbce",
+                        "surface-dim": "#1d100c",
+                        "surface-container-low": "#261813",
+                        "on-tertiary-fixed-variant": "#004d66",
+                        "primary": "#ffb59a",
+                        "tertiary": "#71d2ff",
+                        "inverse-surface": "#f7ddd4",
+                        "surface-bright": "#463630",
+                        "on-secondary-container": "#003f38",
+                        "on-surface-variant": "#e2bfb3",
+                        "primary-fixed-dim": "#ffb59a",
+                        "on-tertiary-container": "#003648",
+                        "on-background": "#f7ddd4",
+                        "surface-tint": "#ffb59a",
+                        "outline": "#a98a7f",
+                        "on-tertiary": "#003547",
+                        "on-error": "#690005",
+                        "on-error-container": "#ffdad6",
+                        "surface-container": "#2a1c17",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#170b07",
+                        "outline-variant": "#594138"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "data-md": ["JetBrains Mono"],
+                        "display-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "data-sm": ["JetBrains Mono"],
+                        "data-lg": ["JetBrains Mono"],
+                        "label-caps": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "data-md": ["13px", { "lineHeight": "18px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "display-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "data-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "data-lg": ["16px", { "lineHeight": "20px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                        "label-caps": ["11px", { "lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0D0D0F; color: #f7ddd4; } /* Override canvas as requested, falling back to text color */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased overflow-hidden flex h-screen">
+<!-- SideNavBar (Shared Component) -->
+<nav class="fixed left-0 top-0 h-full w-[220px] border-r border-[#2A2A2F] bg-[#141416] flex flex-col h-full py-4 z-50">
+<!-- Header -->
+<div class="px-4 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-[#1C1C1F] flex items-center justify-center border border-[#2A2A2F]">
+<span class="material-symbols-outlined text-[#FF6B2B]" style="font-variation-settings: 'FILL' 1;">hexagon</span>
+</div>
+<span class="text-xl font-black tracking-tighter text-[#FF6B2B] uppercase">Forge</span>
+</div>
+<!-- Main Navigation -->
+<div class="flex-1 flex flex-col gap-1 font-inter text-sm tracking-tight font-medium">
+<!-- Inactive -->
+<a class="text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] px-4 py-2 transition-all duration-150 ease-out flex items-center gap-3 border-l-2 border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+                Overview
+            </a>
+<!-- Inactive -->
+<a class="text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] px-4 py-2 transition-all duration-150 ease-out flex items-center gap-3 border-l-2 border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+                Intelligence
+            </a>
+<!-- Inactive -->
+<a class="text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] px-4 py-2 transition-all duration-150 ease-out flex items-center gap-3 border-l-2 border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+                Consumers
+            </a>
+<!-- Inactive -->
+<a class="text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] px-4 py-2 transition-all duration-150 ease-out flex items-center gap-3 border-l-2 border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+                Innovation
+            </a>
+<!-- Active (Journey Trails aligns with Analytics) -->
+<a class="text-[#F2F2F2] border-l-2 border-[#FF6B2B] bg-[#1C1C1F] px-4 py-2 transition-all duration-150 ease-out flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[20px]">insights</span>
+                Analytics
+            </a>
+<!-- Inactive -->
+<a class="text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] px-4 py-2 transition-all duration-150 ease-out flex items-center gap-3 border-l-2 border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+                Settings
+            </a>
+</div>
+<!-- CTA -->
+<div class="px-4 my-4">
+<button class="w-full bg-[#FF6B2B] text-[#0D0D0F] hover:bg-[#e56027] font-medium py-2 rounded text-sm transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Analysis
+            </button>
+</div>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-1 font-inter text-sm tracking-tight font-medium mt-auto border-t border-[#2A2A2F] pt-4">
+<a class="text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] px-4 py-2 transition-all duration-150 ease-out flex items-center gap-3 border-l-2 border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+                Support
+            </a>
+<a class="text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] px-4 py-2 transition-all duration-150 ease-out flex items-center gap-3 border-l-2 border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+                Account
+            </a>
+</div>
+</nav>
+<!-- TopAppBar (Shared Component) -->
+<header class="fixed top-0 right-0 h-[48px] border-b border-[#2A2A2F] bg-[#141416] flex items-center justify-between px-4 ml-[220px] w-[calc(100%-220px)] z-40">
+<!-- Left: Search (Implicit) & Product Name -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-[#888896] focus-within:border-[#FF6B2B] focus-within:text-[#F2F2F2] transition-colors bg-[#0D0D0F] border border-[#2A2A2F] rounded px-2 py-1">
+<span class="material-symbols-outlined text-[16px]">search</span>
+<input class="bg-transparent border-none outline-none text-xs font-data-md w-[180px] p-0 placeholder-[#888896] focus:ring-0" placeholder="Search trails..." type="text"/>
+</div>
+<span class="font-data-md text-data-md uppercase tracking-widest text-[#FF6B2B]">Forge AI</span>
+</div>
+<!-- Right: Actions -->
+<div class="flex items-center gap-3">
+<button class="text-[#888896] hover:text-[#FF6B2B] transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="text-[#888896] hover:text-[#FF6B2B] transition-colors">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+</button>
+<div class="w-7 h-7 rounded bg-[#2A2A2F] border border-[#FF6B2B] ml-2 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-[18px] text-[#F2F2F2]" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+</div>
+</header>
+<!-- Main Canvas Area -->
+<main class="ml-[220px] pt-[48px] pr-[380px] w-full h-full overflow-y-auto overflow-x-hidden relative">
+<div class="p-lg max-w-[1400px] mx-auto w-full">
+<!-- Header & Controls -->
+<div class="flex items-end justify-between border-b border-[#2A2A2F] pb-md mb-xl">
+<div>
+<h1 class="font-display-lg text-display-lg text-[#F2F2F2] mb-1">Journey Trails</h1>
+<p class="font-body-sm text-body-sm text-[#888896]">Mapping macro consumer flow and systemic drop-off vectors.</p>
+</div>
+<div class="flex items-center gap-md">
+<!-- Segment Selector -->
+<div class="relative">
+<label class="block font-label-caps text-label-caps text-[#888896] mb-1">Target Segment</label>
+<div class="flex items-center justify-between bg-[#141416] border border-[#2A2A2F] rounded px-3 py-1.5 w-[240px] cursor-pointer hover:border-[#FF6B2B] transition-colors">
+<span class="font-body-md text-body-md text-[#F2F2F2]">Health-conscious Millennials</span>
+<span class="material-symbols-outlined text-[18px] text-[#888896]">arrow_drop_down</span>
+</div>
+</div>
+<!-- Compare Toggle -->
+<div class="flex flex-col justify-end h-full pt-4">
+<label class="flex items-center gap-2 cursor-pointer group">
+<div class="relative w-8 h-4 bg-[#141416] border border-[#2A2A2F] rounded-full group-hover:border-[#888896] transition-colors">
+<div class="absolute left-[2px] top-[2px] w-[10px] h-[10px] bg-[#2A2A2F] rounded-full transition-all"></div>
+</div>
+<span class="font-data-md text-data-md text-[#888896] group-hover:text-[#F2F2F2] transition-colors">Compare Mode</span>
+</label>
+</div>
+<!-- Festival Overlay -->
+<div class="flex flex-col justify-end h-full pt-4">
+<label class="flex items-center gap-2 cursor-pointer group">
+<div class="w-4 h-4 border border-[#2A2A2F] rounded flex items-center justify-center bg-[#141416] group-hover:border-[#FF6B2B] transition-colors">
+<!-- Unchecked state -->
+</div>
+<span class="font-data-md text-data-md text-[#888896] group-hover:text-[#F2F2F2] transition-colors">Festival Overlay</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Sankey Diagram Simulation Container -->
+<div class="w-full overflow-x-auto hide-scrollbar pt-xl pb-[120px]">
+<div class="flex items-center min-w-max px-md relative">
+<!-- Festival Indicator (Simulated Overlay) -->
+<div class="absolute left-[650px] top-[-20px] bottom-[-60px] w-px border-l border-dashed border-[#F59E0B] opacity-50 z-0">
+<span class="absolute top-0 left-2 font-label-caps text-label-caps text-[#F59E0B]">SUMMER SOLSTICE FEST</span>
+</div>
+<!-- Node 1: AWARENESS -->
+<div class="relative z-10 flex flex-col items-center group cursor-pointer">
+<div class="bg-[#141416] border border-[#2A2A2F] p-md w-[160px] text-center rounded group-hover:bg-[#1C1C1F] group-hover:border-[#FF6B2B] transition-all duration-150">
+<span class="block font-label-caps text-label-caps text-[#888896] group-hover:text-[#F2F2F2]">STAGE 01</span>
+<span class="block font-display-sm text-display-sm text-[#F2F2F2] mt-xs mb-sm">AWARENESS</span>
+<span class="font-data-lg text-data-lg text-[#FF6B2B]">100.0%</span>
+<span class="block font-data-sm text-data-sm text-[#888896] mt-1">2.4M Users</span>
+</div>
+</div>
+<!-- Connector 1 -->
+<div class="relative w-[120px] h-[100px] flex items-center justify-center z-0">
+<!-- Main Flow -->
+<div class="absolute left-0 right-0 bg-[#FF6B2B] opacity-90 transition-all" style="height: 48px; top: 26px;"></div>
+<!-- Drop-off Vertical -->
+<div class="absolute left-1/2 top-[74px] h-[140px] border-l border-dashed border-[#2A2A2F]"></div>
+<!-- Drop-off Label -->
+<div class="absolute left-1/2 top-[160px] translate-x-3 font-data-sm text-data-sm text-[#888896] w-[140px]">
+<span class="text-[#EF4444] font-data-md">22% Drop-off</span><br/>
+                            Lack of brand recall post-exposure.
+                        </div>
+</div>
+<!-- Node 2: CONSIDERATION -->
+<div class="relative z-10 flex flex-col items-center group cursor-pointer">
+<div class="bg-[#141416] border border-[#2A2A2F] p-md w-[160px] text-center rounded group-hover:bg-[#1C1C1F] group-hover:border-[#FF6B2B] transition-all duration-150">
+<span class="block font-label-caps text-label-caps text-[#888896] group-hover:text-[#F2F2F2]">STAGE 02</span>
+<span class="block font-display-sm text-display-sm text-[#F2F2F2] mt-xs mb-sm">CONSIDERATION</span>
+<span class="font-data-lg text-data-lg text-[#FF6B2B]">78.0%</span>
+<span class="block font-data-sm text-data-sm text-[#888896] mt-1">1.8M Users</span>
+</div>
+</div>
+<!-- Connector 2 -->
+<div class="relative w-[120px] h-[100px] flex items-center justify-center z-0">
+<div class="absolute left-0 right-0 bg-[#FF6B2B] opacity-80 transition-all" style="height: 38px; top: 31px;"></div>
+<div class="absolute left-1/2 top-[69px] h-[140px] border-l border-dashed border-[#2A2A2F]"></div>
+<div class="absolute left-1/2 top-[160px] translate-x-3 font-data-sm text-data-sm text-[#888896] w-[140px]">
+<span class="text-[#EF4444] font-data-md">34% Drop-off</span><br/>
+                            Price sensitivity against leading competitor.
+                        </div>
+</div>
+<!-- Node 3: TRIAL -->
+<div class="relative z-10 flex flex-col items-center group cursor-pointer">
+<div class="bg-[#141416] border border-[#2A2A2F] p-md w-[160px] text-center rounded group-hover:bg-[#1C1C1F] group-hover:border-[#FF6B2B] transition-all duration-150 shadow-[0_0_15px_rgba(255,107,43,0.1)]"> <!-- Subtle glow for active/focus node -->
+<span class="block font-label-caps text-label-caps text-[#888896] group-hover:text-[#F2F2F2]">STAGE 03</span>
+<span class="block font-display-sm text-display-sm text-[#F2F2F2] mt-xs mb-sm">TRIAL</span>
+<span class="font-data-lg text-data-lg text-[#FF6B2B]">44.0%</span>
+<span class="block font-data-sm text-data-sm text-[#888896] mt-1">1.05M Users</span>
+</div>
+</div>
+<!-- Connector 3 -->
+<div class="relative w-[120px] h-[100px] flex items-center justify-center z-0">
+<div class="absolute left-0 right-0 bg-[#FF6B2B] opacity-70 transition-all" style="height: 22px; top: 39px;"></div>
+<div class="absolute left-1/2 top-[61px] h-[140px] border-l border-dashed border-[#2A2A2F]"></div>
+<div class="absolute left-1/2 top-[160px] translate-x-3 font-data-sm text-data-sm text-[#888896] w-[140px]">
+<span class="text-[#EF4444] font-data-md">28% Drop-off</span><br/>
+                            Initial UX friction during onboarding.
+                        </div>
+</div>
+<!-- Node 4: SATISFACTION -->
+<div class="relative z-10 flex flex-col items-center group cursor-pointer">
+<div class="bg-[#141416] border border-[#2A2A2F] p-md w-[160px] text-center rounded group-hover:bg-[#1C1C1F] group-hover:border-[#FF6B2B] transition-all duration-150">
+<span class="block font-label-caps text-label-caps text-[#888896] group-hover:text-[#F2F2F2]">STAGE 04</span>
+<span class="block font-display-sm text-display-sm text-[#F2F2F2] mt-xs mb-sm">SATISFACTION</span>
+<span class="font-data-lg text-data-lg text-[#FF6B2B]">16.0%</span>
+<span class="block font-data-sm text-data-sm text-[#888896] mt-1">384K Users</span>
+</div>
+</div>
+<!-- Connector 4 -->
+<div class="relative w-[120px] h-[100px] flex items-center justify-center z-0">
+<div class="absolute left-0 right-0 bg-[#FF6B2B] opacity-60 transition-all" style="height: 12px; top: 44px;"></div>
+<div class="absolute left-1/2 top-[56px] h-[140px] border-l border-dashed border-[#2A2A2F]"></div>
+<div class="absolute left-1/2 top-[160px] translate-x-3 font-data-sm text-data-sm text-[#888896] w-[140px]">
+<span class="text-[#EF4444] font-data-md">5% Drop-off</span><br/>
+                            Feature completion rate below threshold.
+                        </div>
+</div>
+<!-- Node 5: REPEAT -->
+<div class="relative z-10 flex flex-col items-center group cursor-pointer">
+<div class="bg-[#141416] border border-[#2A2A2F] p-md w-[160px] text-center rounded group-hover:bg-[#1C1C1F] group-hover:border-[#FF6B2B] transition-all duration-150">
+<span class="block font-label-caps text-label-caps text-[#888896] group-hover:text-[#F2F2F2]">STAGE 05</span>
+<span class="block font-display-sm text-display-sm text-[#F2F2F2] mt-xs mb-sm">REPEAT</span>
+<span class="font-data-lg text-data-lg text-[#FF6B2B]">11.0%</span>
+<span class="block font-data-sm text-data-sm text-[#888896] mt-1">264K Users</span>
+</div>
+</div>
+<!-- Connector 5 -->
+<div class="relative w-[120px] h-[100px] flex items-center justify-center z-0">
+<div class="absolute left-0 right-0 bg-[#FF6B2B] opacity-50 transition-all" style="height: 6px; top: 47px;"></div>
+<div class="absolute left-1/2 top-[53px] h-[140px] border-l border-dashed border-[#2A2A2F]"></div>
+<div class="absolute left-1/2 top-[160px] translate-x-3 font-data-sm text-data-sm text-[#888896] w-[140px]">
+<span class="text-[#EF4444] font-data-md">3% Drop-off</span><br/>
+                            Lack of loyalty incentives.
+                        </div>
+</div>
+<!-- Node 6: ADVOCACY -->
+<div class="relative z-10 flex flex-col items-center group cursor-pointer">
+<div class="bg-[#141416] border border-[#2A2A2F] p-md w-[160px] text-center rounded group-hover:bg-[#1C1C1F] group-hover:border-[#FF6B2B] transition-all duration-150">
+<span class="block font-label-caps text-label-caps text-[#888896] group-hover:text-[#F2F2F2]">STAGE 06</span>
+<span class="block font-display-sm text-display-sm text-[#F2F2F2] mt-xs mb-sm">ADVOCACY</span>
+<span class="font-data-lg text-data-lg text-[#FF6B2B]">8.0%</span>
+<span class="block font-data-sm text-data-sm text-[#888896] mt-1">192K Users</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual Data Panel (Below Sankey) -->
+<div class="grid grid-cols-3 gap-md mt-xl">
+<!-- Insight Card -->
+<div class="bg-[#141416] border border-[#2A2A2F] rounded p-md">
+<div class="flex items-center justify-between mb-sm">
+<span class="font-label-caps text-label-caps text-[#888896]">CRITICAL BOTTLENECK</span>
+<span class="material-symbols-outlined text-[#EF4444] text-[18px]">warning</span>
+</div>
+<p class="font-body-md text-[#F2F2F2] mb-2">Consideration to Trial conversion is underperforming historical benchmarks by -12%.</p>
+<a class="font-data-sm text-[#FF6B2B] hover:underline uppercase tracking-wider" href="#">Run Diagnostic →</a>
+</div>
+<!-- Insight Card -->
+<div class="bg-[#141416] border border-[#2A2A2F] rounded p-md">
+<div class="flex items-center justify-between mb-sm">
+<span class="font-label-caps text-label-caps text-[#888896]">RETENTION VELOCITY</span>
+<span class="material-symbols-outlined text-[#22C55E] text-[18px]">trending_up</span>
+</div>
+<p class="font-body-md text-[#F2F2F2] mb-2">Users reaching SATISFACTION within 48hrs show a 3x probability of reaching ADVOCACY.</p>
+<a class="font-data-sm text-[#FF6B2B] hover:underline uppercase tracking-wider" href="#">View Cohorts →</a>
+</div>
+<!-- Insight Card -->
+<div class="bg-[#141416] border border-[#2A2A2F] rounded p-md">
+<div class="flex items-center justify-between mb-sm">
+<span class="font-label-caps text-label-caps text-[#888896]">AI PREDICTION</span>
+<span class="material-symbols-outlined text-[#71d2ff] text-[18px]">psychology</span>
+</div>
+<p class="font-body-md text-[#F2F2F2] mb-2">Implementing targeted pricing bundles at Consideration stage could recover 45K users.</p>
+<a class="font-data-sm text-[#FF6B2B] hover:underline uppercase tracking-wider" href="#">Simulate Impact →</a>
+</div>
+</div>
+</div>
+</main>
+<!-- NavigationDrawer (AI Copilot / Journey Coach) (Shared Component) -->
+<aside class="fixed right-0 top-[48px] h-[calc(100%-48px)] w-[380px] border-l border-[#2A2A2F] bg-[#141416] flex flex-col p-4 z-50 transition-transform duration-300 ease-in-out">
+<!-- Header -->
+<div class="flex items-center gap-3 border-b border-[#2A2A2F] pb-4 mb-4">
+<div class="w-10 h-10 rounded bg-[#1C1C1F] border border-[#2A2A2F] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#FF6B2B]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<h2 class="font-inter text-sm text-[#FF6B2B] font-bold uppercase tracking-wide">AI Copilot</h2>
+<span class="font-body-sm text-body-sm text-[#888896]">Intelligent Assistant</span>
+</div>
+</div>
+<!-- Chat History Area -->
+<div class="flex-1 overflow-y-auto hide-scrollbar flex flex-col gap-4 mb-4">
+<!-- AI Welcome Message -->
+<div class="flex flex-col gap-1 items-start w-full">
+<div class="bg-[#1C1C1F] border border-[#2A2A2F] rounded-lg rounded-tl-none p-3 max-w-[90%]">
+<p class="font-body-sm text-[#F2F2F2] leading-relaxed">
+                        I'm monitoring the Journey Trails for <strong>Health-conscious Millennials</strong>. I've detected a significant anomaly between Consideration and Trial. How would you like to proceed?
+                    </p>
+</div>
+</div>
+</div>
+<!-- Pre-loaded Prompts -->
+<div class="flex flex-col gap-2 mb-4">
+<button class="bg-[#0D0D0F] border border-[#2A2A2F] text-[#888896] hover:text-[#F2F2F2] hover:border-[#FF6B2B] hover:bg-[#1C1C1F] transition-colors rounded p-2 text-left font-body-sm text-body-sm flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5 text-[#FF6B2B]">search_insights</span>
+<span>Why is the drop-off between trial and satisfaction so high for rural households?</span>
+</button>
+<button class="bg-[#0D0D0F] border border-[#2A2A2F] text-[#888896] hover:text-[#F2F2F2] hover:border-[#FF6B2B] hover:bg-[#1C1C1F] transition-colors rounded p-2 text-left font-body-sm text-body-sm flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5 text-[#FF6B2B]">auto_awesome</span>
+<span>Generate a recovery campaign strategy for the 34% drop-off segment.</span>
+</button>
+</div>
+<!-- Input Area -->
+<div class="mt-auto relative">
+<input class="w-full bg-[#0D0D0F] border border-[#2A2A2F] rounded p-3 pr-10 font-body-sm text-[#F2F2F2] placeholder-[#888896] focus:border-[#FF6B2B] focus:ring-0 outline-none transition-colors" placeholder="Ask Copilot about this trail..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#FF6B2B] hover:bg-[#1C1C1F] rounded transition-colors">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</aside>
+</body></html>

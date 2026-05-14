@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Forge AI - AI Copilot</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#001e2b",
+                    "surface-container-low": "#261813",
+                    "inverse-primary": "#a83900",
+                    "surface-container-highest": "#41312c",
+                    "secondary-fixed": "#71f8e4",
+                    "on-tertiary-fixed-variant": "#004d66",
+                    "on-secondary-fixed-variant": "#005048",
+                    "on-primary-fixed-variant": "#802a00",
+                    "tertiary-fixed-dim": "#71d2ff",
+                    "primary-container": "#ff6b2b",
+                    "outline-variant": "#594138",
+                    "on-tertiary": "#003547",
+                    "primary": "#ffb59a",
+                    "surface-container-lowest": "#170b07",
+                    "on-background": "#f7ddd4",
+                    "surface": "#1d100c",
+                    "on-tertiary-container": "#003648",
+                    "surface-bright": "#463630",
+                    "primary-fixed": "#ffdbce",
+                    "surface-variant": "#41312c",
+                    "error-container": "#93000a",
+                    "outline": "#a98a7f",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed": "#c0e8ff",
+                    "secondary-fixed-dim": "#4fdbc8",
+                    "on-secondary-container": "#003f38",
+                    "on-primary": "#5b1b00",
+                    "on-error": "#690005",
+                    "surface-tint": "#ffb59a",
+                    "tertiary": "#71d2ff",
+                    "primary-fixed-dim": "#ffb59a",
+                    "on-secondary-fixed": "#00201c",
+                    "on-primary-container": "#5c1c00",
+                    "inverse-on-surface": "#3c2d27",
+                    "secondary": "#4fdbc8",
+                    "surface-container-high": "#352721",
+                    "error": "#ffb4ab",
+                    "tertiary-container": "#00a5d7",
+                    "secondary-container": "#04b4a2",
+                    "on-secondary": "#003731",
+                    "inverse-surface": "#f7ddd4",
+                    "background": "#1d100c",
+                    "surface-container": "#2a1c17",
+                    "surface-dim": "#1d100c",
+                    "on-surface-variant": "#e2bfb3",
+                    "on-primary-fixed": "#380d00",
+                    "on-surface": "#f7ddd4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "label-caps": [
+                            "Inter"
+                    ],
+                    "data-md": [
+                            "JetBrains Mono"
+                    ],
+                    "data-sm": [
+                            "JetBrains Mono"
+                    ],
+                    "data-lg": [
+                            "JetBrains Mono"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "display-sm": [
+                            "Inter"
+                    ],
+                    "body-sm": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "label-caps": [
+                            "11px",
+                            {
+                                    "lineHeight": "12px",
+                                    "letterSpacing": "0.12em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "data-md": [
+                            "13px",
+                            {
+                                    "lineHeight": "18px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "data-sm": [
+                            "11px",
+                            {
+                                    "lineHeight": "14px",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "data-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-sm": [
+                            "18px",
+                            {
+                                    "lineHeight": "24px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+        },
+        },
+      }
+    </script>
+<style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2A2A2F;
+            border-radius: 2px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #FF6B2B;
+        }
+    </style>
+</head>
+<body class="bg-[#0D0D0F] text-[#F2F2F2] h-screen overflow-hidden flex font-body-md selection:bg-[#FF6B2B] selection:text-[#0D0D0F]">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[220px] border-r border-[#2A2A2F] bg-[#141416] flex flex-col py-4 z-50">
+<div class="px-md mb-xl flex items-center space-x-sm">
+<span class="text-xl font-black tracking-tighter text-[#FF6B2B] uppercase">Forge</span>
+</div>
+<div class="px-md mb-lg">
+<button class="w-full bg-[#FF6B2B] text-[#0D0D0F] font-body-sm font-medium py-2 px-4 rounded hover:bg-primary transition-colors duration-150 ease-out flex items-center justify-center space-x-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Analysis</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="space-y-xs">
+<li>
+<a class="flex items-center space-x-md text-[#F2F2F2] border-l-2 border-[#FF6B2B] bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="index.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="ai-copilot.html">
+<span class="material-symbols-outlined">psychology</span>
+<span>Intelligence</span>
+</a>
+</li>
+<li>
+<a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="consumer-segments.html">
+<span class="material-symbols-outlined">groups</span>
+<span>Consumers</span>
+</a>
+</li>
+<li>
+<a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="festival-intel.html">
+<span class="material-symbols-outlined">lightbulb</span>
+<span>Innovation</span>
+</a>
+</li>
+<li>
+<a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="trend-radar.html">
+<span class="material-symbols-outlined">insights</span>
+<span>Analytics</span>
+</a>
+</li>
+<li class="border-t border-[#2A2A2F] pt-xs mt-xs">
+<span class="px-4 py-1 text-[10px] font-label-caps text-[#888896] uppercase tracking-wider">Tools</span>
+</li>
+<li>
+<a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="competitor-lens.html">
+<span class="material-symbols-outlined">visibility</span>
+<span>Competitor Lens</span>
+</a>
+</li>
+<li>
+<a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="settings.html"><span class="material-symbols-outlined">settings</span><span>Settings</span></a>
+</li>
+</ul>
+</div>
+<div class="mt-auto border-t border-[#2A2A2F] pt-sm">
+<ul class="space-y-xs">
+<li>
+<a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="#" onclick="showSupportModal(); return false;"><span class="material-symbols-outlined">help</span><span>Support</span></a>
+</li>
+<li>
+<a class="flex items-center space-x-md text-[#888896] hover:text-[#F2F2F2] hover:bg-[#1C1C1F] font-inter text-sm tracking-tight font-medium px-4 py-2 transition-all duration-150 ease-out" href="#" onclick="showAccountModal(); return false;"><span class="material-symbols-outlined">person</span><span>Account</span></a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Canvas --><main class="ml-[220px] w-[calc(100%-220px)] flex flex-col h-full relative">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 h-[48px] border-b border-[#2A2A2F] flex items-center justify-between px-4 ml-[220px] w-[calc(100%-220px)] bg-[#141416] z-20">
+<!-- Ticker -->
+<div class="flex-1 overflow-hidden whitespace-nowrap text-[#888896] font-jetbrains-mono text-xs uppercase tracking-widest flex items-center gap-8">
+<div class="flex items-center gap-2">
+<span class="text-[#F2F2F2]">SYS_LOAD</span>
+<span class="text-[#22C55E]">42%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[#F2F2F2]">DATA_INGEST</span>
+<span class="text-[#22C55E]">1.2TB/s</span>
+</div>
+<div class="flex items-center gap-2 opacity-50">
+<span class="text-[#F2F2F2]">MOD_LATENCY</span>
+<span class="text-[#EF4444]">124ms</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4 text-[#888896]">
+<button class="hover:text-[#FF6B2B] transition-colors focus:outline-none flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="hover:text-[#FF6B2B] transition-colors focus:outline-none flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+</button>
+<div class="w-6 h-6 rounded-full bg-[#2A2A2F] border border-[#2A2A2F] overflow-hidden ml-2 cursor-pointer hover:border-[#FF6B2B] transition-colors">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A macro, close-up portrait of a subject with high-contrast, moody studio lighting. The background is pure black, and the subject's face is illuminated by a sharp, cool-toned rim light with subtle warm undertones, perfectly fitting a premium dark-mode UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoXO_ALIfXozWNK16PLy4pZ6Whilg25hCf4vQHIxMLCht5xj-oOogHlbUZDA2z2uGHUnVt43nW4eMshmWWSOziHBZx8JcUsMpOA-cqjsnmBUOv61Hw7zrBm-BGpUO59EuQQKtQcsZCXHRy-wAuQfBTYN7zs8TA0cmAz0oW-YFrCP-_aKv5ZEvy1PEhv5hI6-AgpP1KvsptLAG2_xZNQiRSBoodKNWe33GExQRqc3nOfJ-ydW_mRGbeZSne8xs5C0C5VPDNgUSpDUc"/>
+</div>
+</div>
+</header>
+<!-- Command Center Canvas (Dimmed) -->
+<div class="flex-1 mt-[48px] p-lg overflow-y-auto relative bg-[#0D0D0F]">
+<!-- Dimming Overlay -->
+<div class="absolute inset-0 bg-[#0D0D0F]/80 z-10 backdrop-blur-[2px]"></div>
+<!-- Background Grid Structure (Simulated content) -->
+<div class="grid grid-cols-12 gap-gutter opacity-40">
+<div class="col-span-12 mb-4">
+<h2 class="font-display-sm text-display-sm text-[#F2F2F2]">Command Center</h2>
+<p class="font-body-sm text-body-sm text-[#888896]">Global systems overview and live data streams.</p>
+</div>
+<!-- Mock Bento Grid -->
+<div class="col-span-8 bg-[#141416] border border-[#2A2A2F] rounded-xl h-[400px] p-md flex flex-col">
+<div class="font-label-caps text-label-caps text-[#888896] mb-4">Live Threat Map</div>
+<div class="flex-1 border border-[#2A2A2F]/50 rounded-lg bg-[#0D0D0F] relative overflow-hidden flex items-center justify-center">
+<span class="material-symbols-outlined text-[#2A2A2F] text-6xl">public</span>
+</div>
+</div>
+<div class="col-span-4 flex flex-col gap-gutter h-[400px]">
+<div class="flex-1 bg-[#141416] border border-[#2A2A2F] rounded-xl p-md">
+<div class="font-label-caps text-label-caps text-[#888896] mb-2">System Status</div>
+<div class="font-data-lg text-data-lg text-[#22C55E]">Optimal</div>
+</div>
+<div class="flex-1 bg-[#141416] border border-[#2A2A2F] rounded-xl p-md">
+<div class="font-label-caps text-label-caps text-[#888896] mb-2">Active Queries</div>
+<div class="font-data-lg text-data-lg text-[#F2F2F2]">84,291</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- NavigationDrawer: AI Copilot -->
+<aside class="fixed right-0 top-[48px] h-[calc(100%-48px)] w-[380px] border-l border-[#2A2A2F] flex flex-col p-4 bg-[#141416] z-30 transition-transform duration-300 ease-in-out shadow-[-20px_0_40px_rgba(0,0,0,0.5)]">
+<!-- Header -->
+<div class="flex items-center justify-between pb-4 border-b border-[#2A2A2F] shrink-0">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-[#1C1C1F] border border-[#2A2A2F] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#FF6B2B] text-[20px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div>
+<h2 class="text-[#FF6B2B] font-bold font-inter text-sm tracking-tight">AI Copilot</h2>
+<p class="text-[#888896] font-inter text-xs">Intelligent Assistant</p>
+</div>
+</div>
+<button class="text-[#888896] hover:text-[#F2F2F2] transition-colors focus:outline-none flex items-center justify-center w-8 h-8 rounded hover:bg-[#1C1C1F]">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Chat Area -->
+<div class="flex-1 overflow-y-auto flex flex-col gap-6 py-4 pr-1 custom-scrollbar">
+<!-- User Message -->
+<div class="self-end bg-[#1C1C1F] border border-[#2A2A2F] rounded-lg rounded-tr-sm p-3 max-w-[85%] shadow-sm">
+<p class="font-body-sm text-body-sm text-[#F2F2F2] leading-relaxed">
+                    What's driving the sudden spike in High-protein namkeen?
+                </p>
+</div>
+<!-- AI Message -->
+<div class="self-start flex flex-col gap-4 max-w-[95%]">
+<!-- Text Response -->
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-[#FF6B2B] text-[18px] mt-0.5 shrink-0" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<p class="font-body-sm text-body-sm text-[#888896] leading-relaxed">
+                        I've analyzed the recent anomaly. The surge is primarily driven by the <span class="text-[#F2F2F2] font-medium">'Health-conscious'</span> urban segment, indicating a shift towards functional traditional snacking. Here is the breakdown:
+                    </p>
+</div>
+<!-- Inline Data Renders -->
+<div class="pl-7 flex flex-col gap-3 w-full">
+<!-- Mini TrendSignal Card -->
+<div class="bg-[#0D0D0F] border border-[#2A2A2F] rounded-md p-3 flex items-center justify-between group hover:border-[#FF6B2B]/50 transition-colors cursor-pointer">
+<div>
+<div class="font-label-caps text-label-caps text-[#888896] mb-1">Signal Entity</div>
+<div class="font-body-sm text-body-sm text-[#F2F2F2] font-medium">High-protein namkeen</div>
+</div>
+<div class="text-right flex flex-col items-end">
+<div class="flex items-center gap-1 text-[#22C55E]">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span class="font-data-md text-data-md">+45.2%</span>
+</div>
+<div class="font-data-sm text-data-sm text-[#888896] mt-0.5">7d vol avg</div>
+</div>
+</div>
+<!-- Radar Chart Mock -->
+<div class="bg-[#0D0D0F] border border-[#2A2A2F] rounded-md p-4 relative overflow-hidden flex flex-col items-center">
+<div class="font-label-caps text-label-caps text-[#888896] absolute top-3 left-3">Segment Distribution</div>
+<!-- CSS Data Viz -->
+<div class="w-32 h-32 mt-6 relative flex items-center justify-center">
+<!-- Background Web -->
+<div class="absolute inset-0 border border-[#2A2A2F] rounded-full opacity-50"></div>
+<div class="absolute inset-4 border border-[#2A2A2F] rounded-full opacity-50"></div>
+<div class="absolute inset-8 border border-[#2A2A2F] rounded-full opacity-50"></div>
+<!-- Axes -->
+<div class="absolute w-full h-px bg-[#2A2A2F] rotate-0"></div>
+<div class="absolute w-full h-px bg-[#2A2A2F] rotate-60"></div>
+<div class="absolute w-full h-px bg-[#2A2A2F] -rotate-60"></div>
+<!-- Data Shape -->
+<div class="absolute inset-0 bg-[#FF6B2B]/20 border border-[#FF6B2B] z-10" style="clip-path: polygon(50% 10%, 85% 30%, 90% 70%, 50% 100%, 20% 75%, 25% 25%); backdrop-filter: blur(2px);"></div>
+<!-- Plot Points -->
+<div class="absolute w-1.5 h-1.5 bg-[#FF6B2B] rounded-full top-[10%] left-[50%] -translate-x-1/2 -translate-y-1/2 z-20 shadow-[0_0_8px_#FF6B2B]"></div>
+</div>
+<div class="mt-4 flex items-center justify-center gap-2">
+<div class="w-2 h-2 rounded-full bg-[#FF6B2B]"></div>
+<span class="font-body-sm text-body-sm text-[#F2F2F2]">Health-conscious</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Dummy scroll padding -->
+<div class="h-4 w-full shrink-0"></div>
+</div>
+<!-- Quick Prompts & Input Area -->
+<div class="shrink-0 flex flex-col gap-3 pt-4 border-t border-[#2A2A2F] bg-[#141416]">
+<!-- Chips -->
+<div class="flex flex-wrap gap-2">
+<button class="border border-[#2A2A2F] rounded px-2.5 py-1.5 font-body-sm text-body-sm text-[#888896] hover:bg-[#1C1C1F] hover:text-[#F2F2F2] hover:border-[#FF6B2B]/50 transition-all text-left truncate max-w-[90%]">
+                    Summarize today's top signals
+                </button>
+<button class="border border-[#2A2A2F] rounded px-2.5 py-1.5 font-body-sm text-body-sm text-[#888896] hover:bg-[#1C1C1F] hover:text-[#F2F2F2] hover:border-[#FF6B2B]/50 transition-all text-left truncate max-w-[90%]">
+                    What should we launch next quarter?
+                </button>
+<button class="border border-[#2A2A2F] rounded px-2.5 py-1.5 font-body-sm text-body-sm text-[#888896] hover:bg-[#1C1C1F] hover:text-[#F2F2F2] hover:border-[#FF6B2B]/50 transition-all text-left truncate max-w-[90%]">
+                    Compare Tier 2 vs Tier 3 behavior
+                </button>
+</div>
+<!-- Input Box -->
+<div class="relative flex items-center">
+<input class="w-full bg-[#0D0D0F] border border-[#2A2A2F] rounded-md py-3 pl-3 pr-12 font-body-sm text-body-sm text-[#F2F2F2] placeholder:text-[#888896] focus:border-[#FF6B2B] focus:ring-1 focus:ring-[#FF6B2B] outline-none transition-all shadow-inner" placeholder="Ask Copilot..." type="text"/>
+<button class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#FF6B2B] hover:bg-[#FF6B2B]/10 rounded transition-colors">
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+</aside>
+<script src='api-client.js'></script>
+
+<!-- Support Modal -->
+<div id="support-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+  <div class="bg-[#141416] border border-[#2A2A2F] rounded-lg p-6 w-full max-w-md mx-4">
+    <h2 class="text-xl font-bold text-on-surface mb-4 flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary">help</span>
+      Support
+    </h2>
+    <div class="space-y-4">
+      <div class="p-4 bg-surface rounded border border-[#2A2A2F]">
+        <p class="text-sm text-[#888896] mb-2">Documentation</p>
+        <a href="#" class="text-primary hover:underline">View API Documentation</a>
+      </div>
+      <div class="p-4 bg-surface rounded border border-[#2A2A2F]">
+        <p class="text-sm text-[#888896] mb-2">Contact</p>
+        <p class="text-on-surface">support@forgeai.com</p>
+      </div>
+      <div class="p-4 bg-surface rounded border border-[#2A2A2F]">
+        <p class="text-sm text-[#888896] mb-2">Version</p>
+        <p class="text-on-surface">Forge AI v1.0.0</p>
+      </div>
+    </div>
+    <button onclick="closeSupportModal()" class="mt-6 w-full py-2 bg-primary-container text-on-primary rounded hover:opacity-90 transition-opacity">Close</button>
+  </div>
+</div>
+
+<!-- Account Modal -->
+<div id="account-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+  <div class="bg-[#141416] border border-[#2A2A2F] rounded-lg p-6 w-full max-w-md mx-4">
+    <h2 class="text-xl font-bold text-on-surface mb-4 flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary">person</span>
+      Account
+    </h2>
+    <div class="flex items-center gap-4 mb-6">
+      <div class="w-16 h-16 rounded-full bg-surface-container-high border border-[#2A2A2F] overflow-hidden">
+        <img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc9sKPOBoJj9raabCRjyhwRYm-Oi966W7Y4JUlWR6H5dVnSXckXzLGEGwxViklfDrVz7uo1jEsgqy7cdX42G5vcnbkOU1zCWbQaCaXG_pxQ0wb0nJk_4IYB1mIAr3A3Rf4_gYqPlArzPzjQJTuP0Qq3EDqEUtiOvLEQJHq2mrlR9lbyDHw48zKVZ8Crg8d0sop-k-TkJVh8MW9BZj1-1Q9eg21jPwalOFf88QRlsUOgLUcJm3s7xGFW6_pJBdytxULhsNdqoHEJRs"/>
+      </div>
+      <div>
+        <p class="text-on-surface font-medium">Admin User</p>
+        <p class="text-sm text-[#888896]">admin@forgeai.com</p>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <button class="w-full py-2 px-4 bg-[#2A2A2F] text-on-surface rounded hover:bg-[#3A3A3F] transition-colors text-left flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">edit</span>Edit Profile
+      </button>
+      <button class="w-full py-2 px-4 bg-[#2A2A2F] text-on-surface rounded hover:bg-[#3A3A3F] transition-colors text-left flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">key</span>Change Password
+      </button>
+      <button class="w-full py-2 px-4 bg-[#2A2A2F] text-on-surface rounded hover:bg-[#3A3A3F] transition-colors text-left flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">logout</span>Logout
+      </button>
+    </div>
+    <button onclick="closeAccountModal()" class="mt-6 w-full py-2 bg-primary-container text-on-primary rounded hover:opacity-90 transition-opacity">Close</button>
+  </div>
+</div>
+
+<!-- Notifications Panel -->
+<div id="notifications-panel" class="fixed top-[48px] right-4 w-80 bg-[#141416] border border-[#2A2A2F] rounded-lg shadow-xl z-50 hidden">
+  <div class="p-4 border-b border-[#2A2A2F] flex justify-between items-center">
+    <h3 class="font-semibold text-on-surface">Notifications</h3>
+    <button onclick="closeNotifications()" class="text-[#888896] hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+  </div>
+  <div class="p-4 space-y-3 max-h-96 overflow-y-auto">
+    <div class="p-3 bg-surface rounded border border-[#2A2A2F]">
+      <p class="text-sm text-on-surface">New forecast data available</p>
+      <p class="text-xs text-[#888896]">2 minutes ago</p>
+    </div>
+    <div class="p-3 bg-surface rounded border border-[#2A2A2F]">
+      <p class="text-sm text-on-surface">Anomaly detected in SKU-4521</p>
+      <p class="text-xs text-[#888896]">15 minutes ago</p>
+    </div>
+    <div class="p-3 bg-surface rounded border border-[#2A2A2F]">
+      <p class="text-sm text-on-surface">System backup completed</p>
+      <p class="text-xs text-[#888896]">1 hour ago</p>
+    </div>
+  </div>
+</div>
+
+<!-- Grid Menu -->
+<div id="grid-menu" class="fixed top-[48px] right-4 w-64 bg-[#141416] border border-[#2A2A2F] rounded-lg shadow-xl z-50 hidden">
+  <div class="p-4 grid grid-cols-3 gap-2">
+    <a href="index.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+      <span class="material-symbols-outlined text-primary mb-1">dashboard</span>
+      <span class="text-xs text-on-surface">Dashboard</span>
+    </a>
+    <a href="ai-copilot.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+      <span class="material-symbols-outlined text-primary mb-1">psychology</span>
+      <span class="text-xs text-on-surface">AI Copilot</span>
+    </a>
+    <a href="trend-radar.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+      <span class="material-symbols-outlined text-primary mb-1">insights</span>
+      <span class="text-xs text-on-surface">Trends</span>
+    </a>
+    <a href="consumer-segments.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+      <span class="material-symbols-outlined text-primary mb-1">groups</span>
+      <span class="text-xs text-on-surface">Consumers</span>
+    </a>
+    <a href="competitor-lens.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+      <span class="material-symbols-outlined text-primary mb-1">visibility</span>
+      <span class="text-xs text-on-surface">Competitor</span>
+    </a>
+    <a href="festival-intel.html" class="flex flex-col items-center p-3 rounded hover:bg-[#2A2A2F] transition-colors">
+      <span class="material-symbols-outlined text-primary mb-1">lightbulb</span>
+      <span class="text-xs text-on-surface">Innovation</span>
+    </a>
+  </div>
+</div>
+
+<script>
+// Modal Functions
+function showSupportModal() {
+  document.getElementById('support-modal').classList.remove('hidden');
+}
+function closeSupportModal() {
+  document.getElementById('support-modal').classList.add('hidden');
+}
+function showAccountModal() {
+  document.getElementById('account-modal').classList.remove('hidden');
+}
+function closeAccountModal() {
+  document.getElementById('account-modal').classList.add('hidden');
+}
+function showNotifications() {
+  const panel = document.getElementById('notifications-panel');
+  panel.classList.toggle('hidden');
+  document.getElementById('grid-menu')?.classList.add('hidden');
+}
+function closeNotifications() {
+  document.getElementById('notifications-panel').classList.add('hidden');
+}
+function showGridMenu() {
+  const menu = document.getElementById('grid-menu');
+  menu.classList.toggle('hidden');
+  document.getElementById('notifications-panel')?.classList.add('hidden');
+}
+function showAccountMenu() {
+  showAccountModal();
+}
+
+// Close modals when clicking outside
+window.onclick = function(event) {
+  if (event.target.id === 'support-modal') closeSupportModal();
+  if (event.target.id === 'account-modal') closeAccountModal();
+}
+
+// Close panels when clicking outside
+window.addEventListener('click', function(e) {
+  if (!e.target.closest('#notifications-panel') && !e.target.closest('[onclick*="showNotifications"]')) {
+    const panel = document.getElementById('notifications-panel');
+    if (panel) panel.classList.add('hidden');
+  }
+  if (!e.target.closest('#grid-menu') && !e.target.closest('[onclick*="showGridMenu"]')) {
+    const menu = document.getElementById('grid-menu');
+    if (menu) menu.classList.add('hidden');
+  }
+});
+</script>
+</body></html>

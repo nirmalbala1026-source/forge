@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Forge AI - Innovation Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "secondary-fixed-dim": "#4fdbc8",
+                            "on-secondary-container": "#003f38",
+                            "tertiary-fixed": "#c0e8ff",
+                            "on-primary-fixed-variant": "#802a00",
+                            "tertiary": "#71d2ff",
+                            "surface-container-high": "#352721",
+                            "on-primary-container": "#5c1c00",
+                            "on-secondary": "#003731",
+                            "on-surface-variant": "#e2bfb3",
+                            "error-container": "#93000a",
+                            "primary": "#ffb59a",
+                            "surface-variant": "#41312c",
+                            "primary-fixed": "#ffdbce",
+                            "tertiary-fixed-dim": "#71d2ff",
+                            "surface-container-lowest": "#170b07",
+                            "on-primary": "#5b1b00",
+                            "primary-fixed-dim": "#ffb59a",
+                            "surface-tint": "#ffb59a",
+                            "on-error": "#690005",
+                            "surface-dim": "#1d100c",
+                            "primary-container": "#ff6b2b",
+                            "on-error-container": "#ffdad6",
+                            "inverse-primary": "#a83900",
+                            "on-secondary-fixed-variant": "#005048",
+                            "secondary-container": "#04b4a2",
+                            "inverse-surface": "#f7ddd4",
+                            "surface-container-highest": "#41312c",
+                            "on-tertiary-fixed-variant": "#004d66",
+                            "error": "#ffb4ab",
+                            "background": "#1d100c",
+                            "secondary": "#4fdbc8",
+                            "on-surface": "#f7ddd4",
+                            "surface-bright": "#463630",
+                            "surface-container-low": "#261813",
+                            "on-tertiary-fixed": "#001e2b",
+                            "inverse-on-surface": "#3c2d27",
+                            "on-secondary-fixed": "#00201c",
+                            "outline": "#a98a7f",
+                            "on-tertiary-container": "#003648",
+                            "on-background": "#f7ddd4",
+                            "surface-container": "#2a1c17",
+                            "surface": "#1d100c",
+                            "tertiary-container": "#00a5d7",
+                            "on-tertiary": "#003547",
+                            "secondary-fixed": "#71f8e4",
+                            "on-primary-fixed": "#380d00",
+                            "outline-variant": "#594138"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.125rem",
+                            "lg": "0.25rem",
+                            "xl": "0.5rem",
+                            "full": "0.75rem"
+                    },
+                    "spacing": {
+                            "xl": "32px",
+                            "sm": "8px",
+                            "xs": "4px",
+                            "lg": "24px",
+                            "gutter": "16px",
+                            "md": "16px"
+                    },
+                    "fontFamily": {
+                            "body-md": [
+                                    "Inter"
+                            ],
+                            "data-sm": [
+                                    "JetBrains Mono"
+                            ],
+                            "data-lg": [
+                                    "JetBrains Mono"
+                            ],
+                            "body-sm": [
+                                    "Inter"
+                            ],
+                            "data-md": [
+                                    "JetBrains Mono"
+                            ],
+                            "display-sm": [
+                                    "Inter"
+                            ],
+                            "label-caps": [
+                                    "Inter"
+                            ],
+                            "display-lg": [
+                                    "Inter"
+                            ]
+                    },
+                    "fontSize": {
+                            "body-md": [
+                                    "14px",
+                                    {
+                                            "lineHeight": "20px",
+                                            "letterSpacing": "0em",
+                                            "fontWeight": "400"
+                                    }
+                            ],
+                            "data-sm": [
+                                    "11px",
+                                    {
+                                            "lineHeight": "14px",
+                                            "letterSpacing": "0em",
+                                            "fontWeight": "400"
+                                    }
+                            ],
+                            "data-lg": [
+                                    "16px",
+                                    {
+                                            "lineHeight": "20px",
+                                            "letterSpacing": "-0.02em",
+                                            "fontWeight": "500"
+                                    }
+                            ],
+                            "body-sm": [
+                                    "12px",
+                                    {
+                                            "lineHeight": "16px",
+                                            "letterSpacing": "0em",
+                                            "fontWeight": "400"
+                                    }
+                            ],
+                            "data-md": [
+                                    "13px",
+                                    {
+                                            "lineHeight": "18px",
+                                            "letterSpacing": "-0.01em",
+                                            "fontWeight": "500"
+                                    }
+                            ],
+                            "display-sm": [
+                                    "18px",
+                                    {
+                                            "lineHeight": "24px",
+                                            "letterSpacing": "-0.01em",
+                                            "fontWeight": "600"
+                                    }
+                            ],
+                            "label-caps": [
+                                    "11px",
+                                    {
+                                            "lineHeight": "12px",
+                                            "letterSpacing": "0.12em",
+                                            "fontWeight": "600"
+                                    }
+                            ],
+                            "display-lg": [
+                                    "24px",
+                                    {
+                                            "lineHeight": "32px",
+                                            "letterSpacing": "-0.02em",
+                                            "fontWeight": "600"
+                                    }
+                            ]
+                    }
+            },
+                },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen overflow-hidden selection:bg-primary-container selection:text-background">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 h-[48px] border-b border-[#2A2A2F] bg-[#141416] flex items-center justify-between px-4 ml-[220px] w-[calc(100%-220px)] z-40">
+<div class="flex items-center gap-4">
+<span class="font-data-md text-primary-container"><span class="text-on-surface-variant mr-2">TKR</span>SYS_ONLN_99.9%</span>
+<div class="w-px h-4 bg-[#2A2A2F]"></div>
+<div class="flex gap-4 overflow-hidden whitespace-nowrap mask-image:linear-gradient(to_right,transparent,black_20px,black_calc(100%-20px),transparent)">
+<span class="font-data-sm text-[#22C55E]">INF_IDX +2.4%</span>
+<span class="font-data-sm text-[#EF4444]">RTE_VOL -1.1%</span>
+<span class="font-data-sm text-[#22C55E]">CNS_SNT +0.8%</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-[#888896] hover:text-primary-container transition-colors focus:outline-none">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="text-[#888896] hover:text-primary-container transition-colors focus:outline-none">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">grid_view</span>
+</button>
+<img alt="User Profile" class="w-6 h-6 rounded-full border border-[#2A2A2F]" data-alt="A minimalist tech avatar for a dark dashboard. Simple, premium. Deep blacks, whites, and vibrant orange accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCinpeXJAWXiwoAKi8TC0KJm0jzrK6lRMygey_6hk9UGqZdYKRs9BELeIygiRtQiO32IxOX7zLoYMfZCj9vvIAavcZ9cd1Ynl34pj1M61hg3e8rLeCa-l_8hkXM6i36PNVCeoxDLXjMABZh4928Pe6hxkmZvchzlh_BNmCFCw4YQACVRmDnV2ytcsdY7p2opIgmpmKbjTQYQQaDQpTcMFgKtO2DpfRCwrJb9K2XVE5SrOzkifD5tQeVKPftvImiPsDxDPJkUjFYT60"/>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[220px] border-r border-[#2A2A2F] bg-[#141416] flex flex-col py-4 z-50">
+<div class="px-4 mb-8 flex items-center justify-between">
+<span class="text-xl font-black tracking-tighter text-[#FF6B2B] uppercase">Forge</span>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full bg-[#FF6B2B] text-[#0D0D0F] font-body-sm font-medium py-2 px-4 rounded flex items-center justify-center gap-2 hover:bg-opacity-90 transition-all duration-150 ease-out focus:outline-none focus:ring-2 focus:ring-[#FF6B2B] focus:ring-offset-2 focus:ring-offset-[#141416]">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">add</span>
+                New Analysis
+            </button>
+</div>
+<ul class="flex-1 space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-inter text-sm tracking-tight font-medium text-[#888896] hover:bg-[#1C1C1F] hover:text-[#F2F2F2] transition-colors focus:outline-none focus:bg-[#1C1C1F]" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+                    Overview
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-inter text-sm tracking-tight font-medium text-[#888896] hover:bg-[#1C1C1F] hover:text-[#F2F2F2] transition-colors focus:outline-none focus:bg-[#1C1C1F]" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">psychology</span>
+                    Intelligence
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-inter text-sm tracking-tight font-medium text-[#888896] hover:bg-[#1C1C1F] hover:text-[#F2F2F2] transition-colors focus:outline-none focus:bg-[#1C1C1F]" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">groups</span>
+                    Consumers
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-inter text-sm tracking-tight font-medium text-[#F2F2F2] border-l-2 border-[#FF6B2B] bg-[#1C1C1F] focus:outline-none" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+                    Innovation
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-inter text-sm tracking-tight font-medium text-[#888896] hover:bg-[#1C1C1F] hover:text-[#F2F2F2] transition-colors focus:outline-none focus:bg-[#1C1C1F]" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">insights</span>
+                    Analytics
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-inter text-sm tracking-tight font-medium text-[#888896] hover:bg-[#1C1C1F] hover:text-[#F2F2F2] transition-colors focus:outline-none focus:bg-[#1C1C1F]" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+<ul class="mt-auto pt-4 border-t border-[#2A2A2F] space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-inter text-sm tracking-tight font-medium text-[#888896] hover:bg-[#1C1C1F] hover:text-[#F2F2F2] transition-colors focus:outline-none focus:bg-[#1C1C1F]" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">help</span>
+                    Support
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-inter text-sm tracking-tight font-medium text-[#888896] hover:bg-[#1C1C1F] hover:text-[#F2F2F2] transition-colors focus:outline-none focus:bg-[#1C1C1F]" href="#">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">person</span>
+                    Account
+                </a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Area - 3 Panel Split -->
+<main class="ml-[220px] mt-[48px] h-[calc(100vh-48px)] flex">
+<!-- Panel 1: Signal Inputs (28%) -->
+<section class="w-[28%] border-r border-[#2A2A2F] bg-[#0D0D0F] flex flex-col h-full">
+<div class="p-4 border-b border-[#2A2A2F] flex items-center justify-between bg-[#141416]">
+<h2 class="font-display-sm text-on-surface">Signal Parameters</h2>
+<button class="text-[#888896] hover:text-primary-container"><span class="material-symbols-outlined text-sm">tune</span></button>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-6 scrollbar-hide">
+<!-- Trend Selection -->
+<div class="space-y-3">
+<label class="font-label-caps text-[#888896] block">MACRO TRENDS</label>
+<div class="flex flex-wrap gap-2">
+<button class="bg-[#1C1C1F] border border-[#FF6B2B] text-[#F2F2F2] font-body-sm px-3 py-1.5 rounded flex items-center gap-1 focus:outline-none">
+<span class="material-symbols-outlined text-[14px] text-[#FF6B2B]">check</span> Sustainable Tech
+                        </button>
+<button class="bg-[#141416] border border-[#2A2A2F] text-[#888896] hover:border-[#888896] font-body-sm px-3 py-1.5 rounded focus:outline-none transition-colors">
+                            Hyper-Personalization
+                        </button>
+<button class="bg-[#1C1C1F] border border-[#FF6B2B] text-[#F2F2F2] font-body-sm px-3 py-1.5 rounded flex items-center gap-1 focus:outline-none">
+<span class="material-symbols-outlined text-[14px] text-[#FF6B2B]">check</span> Decentralized Finance
+                        </button>
+<button class="bg-[#141416] border border-[#2A2A2F] text-[#888896] hover:border-[#888896] font-body-sm px-3 py-1.5 rounded focus:outline-none transition-colors">
+                            Urban Micro-Mobility
+                        </button>
+</div>
+</div>
+<!-- Segments -->
+<div class="space-y-3">
+<label class="font-label-caps text-[#888896] block">TARGET SEGMENTS</label>
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<input checked="" class="rounded border-[#2A2A2F] bg-[#141416] text-[#FF6B2B] focus:ring-[#FF6B2B] focus:ring-offset-0 focus:ring-1" id="seg1" type="checkbox"/>
+<label class="font-body-sm text-[#F2F2F2]" for="seg1">Gen Z Professionals (Urban)</label>
+</div>
+<div class="flex items-center gap-2">
+<input class="rounded border-[#2A2A2F] bg-[#141416] text-[#FF6B2B] focus:ring-[#FF6B2B] focus:ring-offset-0 focus:ring-1" id="seg2" type="checkbox"/>
+<label class="font-body-sm text-[#888896]" for="seg2">Late Millennial Parents</label>
+</div>
+<div class="flex items-center gap-2">
+<input checked="" class="rounded border-[#2A2A2F] bg-[#141416] text-[#FF6B2B] focus:ring-[#FF6B2B] focus:ring-offset-0 focus:ring-1" id="seg3" type="checkbox"/>
+<label class="font-body-sm text-[#F2F2F2]" for="seg3">High Net-Worth DINKs</label>
+</div>
+</div>
+</div>
+<!-- Budget Constraint -->
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-[#888896]">R&amp;D BUDGET CONSTRAINT</label>
+<span class="font-data-sm text-[#F2F2F2]">₹100 Cr - ₹500 Cr</span>
+</div>
+<input class="w-full h-1 bg-[#2A2A2F] rounded-lg appearance-none cursor-pointer accent-[#FF6B2B]" max="1000" min="0" type="range" value="500"/>
+</div>
+</div>
+<div class="p-4 border-t border-[#2A2A2F] bg-[#141416]">
+<button class="w-full bg-transparent border border-[#2A2A2F] text-[#F2F2F2] font-body-sm font-medium py-2 px-4 rounded hover:border-[#FF6B2B] hover:bg-[#1C1C1F] transition-all duration-150 focus:outline-none flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">cycle</span>
+                    Synthesize Signals
+                </button>
+</div>
+</section>
+<!-- Panel 2: Generated IdeaCards (44%) -->
+<section class="w-[44%] border-r border-[#2A2A2F] bg-[#0D0D0F] flex flex-col h-full relative">
+<div class="p-4 border-b border-[#2A2A2F] flex items-center justify-between bg-[#141416] sticky top-0 z-10">
+<div class="flex items-center gap-3">
+<h2 class="font-display-sm text-on-surface">Generated Concepts</h2>
+<span class="bg-[#1C1C1F] border border-[#2A2A2F] text-[#888896] font-data-sm px-2 py-0.5 rounded">3 Matches</span>
+</div>
+<div class="flex gap-2">
+<button class="p-1 text-[#888896] hover:text-[#F2F2F2] transition-colors"><span class="material-symbols-outlined text-sm">filter_list</span></button>
+<button class="p-1 text-[#888896] hover:text-[#F2F2F2] transition-colors"><span class="material-symbols-outlined text-sm">sort</span></button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-4">
+<!-- Idea Card 1 (Active) -->
+<div class="bg-[#1C1C1F] border-2 border-[#FF6B2B] rounded-[8px] p-4 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#0D0D0F] focus:ring-[#FF6B2B]">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="font-data-sm text-[#FF6B2B] mb-1 block">ID: CON-09A</span>
+<h3 class="font-body-md font-semibold text-[#F2F2F2]">Carbon-Negative Urban Hydroponics</h3>
+</div>
+<div class="bg-[#2A2A2F] px-2 py-1 rounded flex items-center gap-1 group relative">
+<span class="font-data-lg text-[#F2F2F2]">94</span>
+<span class="font-data-sm text-[#888896]">/100</span>
+<!-- Popover trigger area -->
+<div class="absolute inset-0 cursor-help" title="Score Breakdown"></div>
+</div>
+</div>
+<p class="font-body-sm text-[#888896] mb-4 line-clamp-2">A modular, vertically integrated hydroponic system designed for high-density urban apartments, utilizing proprietary algae filters to achieve carbon negativity.</p>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div>
+<span class="font-label-caps text-[#888896] block mb-1">EST. MARKET SIZE</span>
+<span class="font-data-md text-[#F2F2F2]">₹420 Cr</span>
+</div>
+<div>
+<span class="font-label-caps text-[#888896] block mb-1">TIME TO MVP</span>
+<span class="font-data-md text-[#F2F2F2]">8 Months</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center text-xs">
+<span class="font-body-sm text-[#888896]">Market Fit</span>
+<span class="font-data-sm text-[#F2F2F2]">High</span>
+</div>
+<div class="w-full h-1 bg-[#2A2A2F] rounded-full overflow-hidden">
+<div class="h-full bg-[#22C55E] w-[85%]"></div>
+</div>
+</div>
+</div>
+<!-- Idea Card 2 -->
+<div class="bg-[#141416] border border-[#2A2A2F] rounded-[8px] p-4 hover:border-[#888896] cursor-pointer transition-colors focus:outline-none focus:border-[#888896]">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="font-data-sm text-[#888896] mb-1 block">ID: FIN-22B</span>
+<h3 class="font-body-md font-semibold text-[#F2F2F2]">Fractional Green-Bond Micro-Investments</h3>
+</div>
+<div class="bg-[#1C1C1F] border border-[#2A2A2F] px-2 py-1 rounded flex items-center gap-1">
+<span class="font-data-lg text-[#F2F2F2]">88</span>
+<span class="font-data-sm text-[#888896]">/100</span>
+</div>
+</div>
+<p class="font-body-sm text-[#888896] mb-4 line-clamp-2">A decentralized protocol allowing retail investors to participate in municipal green infrastructure bonds via micro-fractionalization.</p>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div>
+<span class="font-label-caps text-[#888896] block mb-1">EST. MARKET SIZE</span>
+<span class="font-data-md text-[#F2F2F2]">₹850 Cr</span>
+</div>
+<div>
+<span class="font-label-caps text-[#888896] block mb-1">TIME TO MVP</span>
+<span class="font-data-md text-[#F2F2F2]">14 Months</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center text-xs">
+<span class="font-body-sm text-[#888896]">Market Fit</span>
+<span class="font-data-sm text-[#F2F2F2]">Med-High</span>
+</div>
+<div class="w-full h-1 bg-[#2A2A2F] rounded-full overflow-hidden">
+<div class="h-full bg-[#EAB308] w-[65%]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Panel 3: Idea Workspace (28%) -->
+<section class="w-[28%] bg-[#0D0D0F] flex flex-col h-full">
+<div class="p-4 border-b border-[#2A2A2F] bg-[#141416] flex justify-between items-center">
+<h2 class="font-display-sm text-on-surface truncate pr-4">Workspace: CON-09A</h2>
+<div class="flex gap-2">
+<button class="text-[#888896] hover:text-[#F2F2F2]"><span class="material-symbols-outlined text-[18px]">bookmark_border</span></button>
+<button class="text-[#888896] hover:text-[#F2F2F2]"><span class="material-symbols-outlined text-[18px]">share</span></button>
+</div>
+</div>
+<!-- Workspace Tabs -->
+<div class="flex border-b border-[#2A2A2F] bg-[#141416]">
+<button class="flex-1 py-2 px-1 text-center font-body-sm text-[#FF6B2B] border-b-2 border-[#FF6B2B] focus:outline-none">Overview</button>
+<button class="flex-1 py-2 px-1 text-center font-body-sm text-[#888896] hover:text-[#F2F2F2] focus:outline-none transition-colors">Rationale</button>
+<button class="flex-1 py-2 px-1 text-center font-body-sm text-[#888896] hover:text-[#F2F2F2] focus:outline-none transition-colors">Risks</button>
+<button class="flex-1 py-2 px-1 text-center font-body-sm text-[#888896] hover:text-[#F2F2F2] focus:outline-none transition-colors">Comps</button>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-6">
+<div>
+<h4 class="font-label-caps text-[#888896] mb-2">EXECUTIVE SUMMARY</h4>
+<p class="font-body-sm text-[#F2F2F2] leading-relaxed">Targeting the intersection of high-density living and eco-consciousness, this product offers a zero-footprint cultivation system. Early models indicate a 30% reduction in grocery costs for leafy greens per household, alongside measurable carbon capture metrics via integrated algae panels.</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-[#141416] border border-[#2A2A2F] p-3 rounded">
+<span class="font-label-caps text-[#888896] block mb-1">INITIAL CAPEX</span>
+<span class="font-data-md text-[#F2F2F2]">₹12 Cr</span>
+</div>
+<div class="bg-[#141416] border border-[#2A2A2F] p-3 rounded">
+<span class="font-label-caps text-[#888896] block mb-1">PROJ. ROI (Y3)</span>
+<span class="font-data-md text-[#22C55E]">214%</span>
+</div>
+</div>
+<div>
+<h4 class="font-label-caps text-[#888896] mb-2">KEY DIFFERENTIATORS</h4>
+<ul class="space-y-2 font-body-sm text-[#F2F2F2]">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[14px] text-[#FF6B2B] mt-0.5">adjust</span>
+                            Proprietary algae-based air filtration loop.
+                        </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[14px] text-[#FF6B2B] mt-0.5">adjust</span>
+                            Aesthetic integration with modern apartment design (non-industrial look).
+                        </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[14px] text-[#FF6B2B] mt-0.5">adjust</span>
+                            App-controlled nutrient dosing AI.
+                        </li>
+</ul>
+</div>
+</div>
+<div class="p-4 border-t border-[#2A2A2F] bg-[#141416]">
+<button class="w-full bg-[#FF6B2B] text-[#0D0D0F] font-body-sm font-medium py-2 px-4 rounded hover:bg-opacity-90 transition-all duration-150 focus:outline-none flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                    Advance to Prototyping
+                </button>
+</div>
+</section>
+</main>
+</body></html>

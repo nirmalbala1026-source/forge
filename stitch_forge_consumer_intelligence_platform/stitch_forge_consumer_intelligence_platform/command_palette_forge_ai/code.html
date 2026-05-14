@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Forge AI - Command Palette</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#5b1b00",
+                        "on-background": "#f7ddd4",
+                        "surface-container-low": "#261813",
+                        "surface-container-highest": "#41312c",
+                        "on-primary-container": "#5c1c00",
+                        "on-tertiary-fixed": "#001e2b",
+                        "inverse-primary": "#a83900",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#71f8e4",
+                        "tertiary-container": "#00a5d7",
+                        "background": "#1d100c",
+                        "secondary": "#4fdbc8",
+                        "primary-fixed": "#ffdbce",
+                        "surface-container": "#2a1c17",
+                        "on-primary-fixed-variant": "#802a00",
+                        "surface-container-lowest": "#170b07",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#71d2ff",
+                        "primary-fixed-dim": "#ffb59a",
+                        "surface-variant": "#41312c",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#3c2d27",
+                        "outline-variant": "#594138",
+                        "tertiary": "#71d2ff",
+                        "surface-bright": "#463630",
+                        "surface-container-high": "#352721",
+                        "on-surface": "#f7ddd4",
+                        "on-tertiary-fixed-variant": "#004d66",
+                        "tertiary-fixed": "#c0e8ff",
+                        "inverse-surface": "#f7ddd4",
+                        "on-secondary-container": "#003f38",
+                        "on-secondary-fixed-variant": "#005048",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#1d100c",
+                        "on-tertiary-container": "#003648",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "on-tertiary": "#003547",
+                        "surface-tint": "#ffb59a",
+                        "surface-dim": "#1d100c",
+                        "primary": "#ffb59a",
+                        "on-primary-fixed": "#380d00",
+                        "outline": "#a98a7f",
+                        "on-secondary-fixed": "#00201c",
+                        "secondary-container": "#04b4a2",
+                        "on-surface-variant": "#e2bfb3",
+                        "on-secondary": "#003731",
+                        "primary-container": "#ff6b2b",
+                        "level-0": "#0D0D0F",
+                        "level-1": "#141416",
+                        "level-2": "#1C1C1F",
+                        "border-color": "#2A2A2F",
+                        "text-muted": "#888896",
+                        "accent": "#FF6B2B",
+                        "accent-dim": "#FF6B2B22",
+                        "up-trend": "#22C55E",
+                        "down-trend": "#EF4444"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "display-sm": ["Inter"],
+                        "data-lg": ["JetBrains Mono"],
+                        "display-lg": ["Inter"],
+                        "data-md": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "data-sm": ["JetBrains Mono"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-sm": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "data-lg": ["16px", {"lineHeight": "20px", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                        "display-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "data-md": ["13px", {"lineHeight": "18px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "data-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0D0D0F; color: #F2F2F2; font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex items-center justify-center bg-level-0">
+<!-- Scrim -->
+<div class="fixed inset-0 bg-black/80 z-40"></div>
+<!-- Command Palette Modal -->
+<div class="relative z-50 w-full max-w-[640px] bg-level-1 border border-border-color rounded-lg flex flex-col overflow-hidden mx-4">
+<!-- Header / Search Input -->
+<div class="flex items-center px-md border-b border-border-color bg-level-1">
+<span class="material-symbols-outlined text-text-muted mr-sm" style="font-variation-settings: 'FILL' 0;">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-body-md text-on-surface placeholder:text-text-muted py-md" placeholder="Search markets, trends, products..." type="text" value=""/>
+<div class="flex items-center space-x-1 ml-auto">
+<span class="font-data-sm text-text-muted bg-level-2 border border-border-color rounded px-1 py-[2px]">⌘</span>
+<span class="font-data-sm text-text-muted bg-level-2 border border-border-color rounded px-1 py-[2px]">K</span>
+</div>
+</div>
+<!-- Results Area -->
+<div class="flex-1 overflow-y-auto max-h-[614px] py-sm scrollbar-hide">
+<!-- TREND SIGNALS -->
+<div class="mb-md">
+<div class="px-md py-xs">
+<span class="font-label-caps text-text-muted uppercase tracking-widest">TREND SIGNALS</span>
+</div>
+<!-- Selected Item -->
+<div class="flex items-center justify-between px-md py-sm bg-accent-dim border-l-2 border-accent cursor-pointer">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-accent mr-sm text-[18px]">monitoring</span>
+<span class="font-body-md text-on-surface">Millet Snacks</span>
+</div>
+<div class="flex items-center space-x-md">
+<span class="font-data-sm text-up-trend">+47% WoW</span>
+<span class="material-symbols-outlined text-text-muted text-[16px]">keyboard_return</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-md py-sm hover:bg-level-2 border-l-2 border-transparent cursor-pointer transition-colors">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-text-muted mr-sm text-[18px]">monitoring</span>
+<span class="font-body-md text-on-surface">High-Protein Namkeen</span>
+</div>
+<div class="flex items-center space-x-md">
+<span class="font-data-sm text-up-trend">+62% WoW</span>
+</div>
+</div>
+</div>
+<!-- SPECIAL COMMANDS -->
+<div class="mb-md">
+<div class="px-md py-xs">
+<span class="font-label-caps text-text-muted uppercase tracking-widest">SPECIAL COMMANDS</span>
+</div>
+<div class="flex items-center justify-between px-md py-sm hover:bg-level-2 border-l-2 border-transparent cursor-pointer transition-colors">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-text-muted mr-sm text-[18px]">terminal</span>
+<span class="font-data-md text-on-surface">&gt; run forecast [sku]</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-md py-sm hover:bg-level-2 border-l-2 border-transparent cursor-pointer transition-colors">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-text-muted mr-sm text-[18px]">terminal</span>
+<span class="font-data-md text-on-surface">&gt; new idea</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-md py-sm hover:bg-level-2 border-l-2 border-transparent cursor-pointer transition-colors">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-text-muted mr-sm text-[18px]">terminal</span>
+<span class="font-data-md text-on-surface">&gt; compare [region] [region]</span>
+</div>
+</div>
+</div>
+<!-- PAGES -->
+<div>
+<div class="px-md py-xs">
+<span class="font-label-caps text-text-muted uppercase tracking-widest">PAGES</span>
+</div>
+<div class="flex items-center justify-between px-md py-sm hover:bg-level-2 border-l-2 border-transparent cursor-pointer transition-colors">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-text-muted mr-sm text-[18px]">dashboard</span>
+<span class="font-body-md text-on-surface">Command Center</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-md py-sm hover:bg-level-2 border-l-2 border-transparent cursor-pointer transition-colors">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-text-muted mr-sm text-[18px]">radar</span>
+<span class="font-body-md text-on-surface">Trend Radar</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer / Legend -->
+<div class="flex items-center justify-between px-md py-sm border-t border-border-color bg-level-0">
+<div class="flex items-center space-x-lg">
+<div class="flex items-center space-x-2">
+<span class="font-data-sm text-text-muted bg-level-2 border border-border-color rounded px-1 py-[1px]">↑↓</span>
+<span class="font-body-sm text-text-muted">Navigate</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="font-data-sm text-text-muted bg-level-2 border border-border-color rounded px-1 py-[1px]">↵</span>
+<span class="font-body-sm text-text-muted">Select</span>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<span class="font-data-sm text-text-muted bg-level-2 border border-border-color rounded px-1 py-[1px]">esc</span>
+<span class="font-body-sm text-text-muted">Close</span>
+</div>
+</div>
+</div>
+</body></html>

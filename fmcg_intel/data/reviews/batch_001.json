@@ -1,0 +1,46 @@
+[
+    {
+        "review_id": "REV-001",
+        "product_id": "SKU001",
+        "rating": 4.5,
+        "text": "This detergent is amazing! Really cleans well and smells great.",
+        "language": "en",
+        "source": "amazon",
+        "timestamp": "2025-03-15T10:30:00Z"
+    },
+    {
+        "review_id": "REV-002",
+        "product_id": "SKU002",
+        "rating": 3.0,
+        "text": "Average product. The granola was okay but nothing special.",
+        "language": "en",
+        "source": "flipkart",
+        "timestamp": "2025-03-15T11:00:00Z"
+    },
+    {
+        "review_id": "REV-003",
+        "product_id": "SKU001",
+        "rating": 5.0,
+        "text": "\u092f\u0939 \u0921\u093f\u091f\u0930\u094d\u091c\u0947\u0902\u091f \u092c\u0939\u0941\u0924 \u0905\u091a\u094d\u091b\u093e \u0939\u0948\u0964 \u0915\u092a\u0921\u093c\u0947 \u092c\u0939\u0941\u0924 \u0938\u093e\u092b\u093c \u0939\u094b \u091c\u093e\u0924\u0947 \u0939\u0948\u0902\u0964",
+        "language": "hi",
+        "source": "bigbasket",
+        "timestamp": "2025-03-16T09:15:00Z"
+    },
+    {
+        "review_id": "REV-004",
+        "product_id": "SKU003",
+        "rating": 2.0,
+        "text": "Shampoo caused dandruff, not good for sensitive scalp!",
+        "language": "en",
+        "source": "amazon",
+        "timestamp": "2025-03-16T14:30:00Z"
+    },
+    {
+        "review_id": "REV-005",
+        "product_id": "SKU002",
+        "rating": 4.0,
+        "text": "\u0b87\u0ba8\u0bcd\u0ba4 \u0b89\u0ba3\u0bb5\u0bc1 \u0bae\u0bbf\u0b95\u0bb5\u0bc1\u0bae\u0bcd \u0ba8\u0bb2\u0bcd\u0bb2\u0ba4\u0bc1\u0964 \u0baa\u0bb0\u0bbf\u0ba8\u0bcd\u0ba4\u0bc1\u0bb0\u0bc8\u0b95\u0bcd\u0b95\u0bbf\u0bb1\u0bc7\u0ba9\u0bcd\u0964",
+        "source": "flipkart",
+        "timestamp": "2025-03-17T08:00:00Z"
+    }
+]

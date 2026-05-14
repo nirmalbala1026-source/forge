@@ -1,0 +1,17 @@
+[
+    {"name": "Diwali",            "date": "2025-10-20", "region_codes": ["ALL"],                                    "impact_score": 0.95},
+    {"name": "Holi",              "date": "2025-03-14", "region_codes": ["UP", "RJ", "DL", "MP", "BR", "HR"],       "impact_score": 0.85},
+    {"name": "Eid ul-Fitr",       "date": "2025-03-30", "region_codes": ["ALL"],                                    "impact_score": 0.70},
+    {"name": "Pongal",            "date": "2025-01-14", "region_codes": ["TN", "AP", "KA"],                         "impact_score": 0.80},
+    {"name": "Onam",              "date": "2025-09-05", "region_codes": ["KL"],                                     "impact_score": 0.85},
+    {"name": "Durga Puja",        "date": "2025-10-01", "region_codes": ["WB", "OR", "JH", "AS"],                   "impact_score": 0.90},
+    {"name": "Navratri",          "date": "2025-10-02", "region_codes": ["GJ", "RJ", "MH", "MP"],                   "impact_score": 0.80},
+    {"name": "Ganesh Chaturthi",  "date": "2025-08-27", "region_codes": ["MH", "GJ", "KA", "AP", "TN"],             "impact_score": 0.75},
+    {"name": "Christmas",         "date": "2025-12-25", "region_codes": ["ALL"],                                    "impact_score": 0.60},
+    {"name": "Makar Sankranti",   "date": "2025-01-14", "region_codes": ["MH", "KA", "GJ", "RJ"],                   "impact_score": 0.65},
+    {"name": "Raksha Bandhan",    "date": "2025-08-09", "region_codes": ["UP", "RJ", "DL", "MP", "HR", "BR"],       "impact_score": 0.55},
+    {"name": "Chhath Puja",       "date": "2025-10-28", "region_codes": ["BR", "JH", "UP"],                         "impact_score": 0.70},
+    {"name": "Bihu",              "date": "2025-04-14", "region_codes": ["AS"],                                     "impact_score": 0.80},
+    {"name": "Ugadi",             "date": "2025-03-30", "region_codes": ["AP", "TS", "KA"],                         "impact_score": 0.70},
+    {"name": "Vishu",             "date": "2025-04-14", "region_codes": ["KL"],                                     "impact_score": 0.65}
+]
